@@ -4,985 +4,224 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="아바타 자동매매 프로그램 설치·설정 사용자 가이드 — 다운로드부터 준비물, 아바타 추가, 실행, 종료까지 안내합니다.">
-<title>아바타 사용자 가이드</title>
+<meta name="description" content="아바타 사용 가이드 — 브라우저로 쓰는 아바타웹과 PC 에 설치하는 아바타 가운데 쓰는 쪽의 가이드를 엽니다.">
+<title>아바타 가이드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
 <style>
+  /* 아바타 가이드 사이트 공통(결정 71 · 12-07 디자인): 굵은 세리프 제목 · 제목 밑 노란 짧은 줄 · 검정 띠 · 노란 강조 하나 · 가는 검정 머리줄. 세 페이지가 같은 값을 쓴다 */
   :root {
     color-scheme: light dark;
-    --sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo",
-            "Malgun Gothic", "Segoe UI", system-ui, sans-serif;
-    --mono: "SFMono-Regular", "Cascadia Code", "Consolas", ui-monospace, monospace;
-
-    /* light (default) — cool slate neutrals biased toward the indigo brand */
-    --ground: #f5f7fb;
-    --surface: #ffffff;
-    --surface-2: #f0f3f9;
-    --ink: #101728;
-    --ink-soft: #33405a;
-    --muted: #5b6577;
-    --line: #e2e7f1;
-    --line-strong: #cfd6e5;
-    --accent: #4338ca;
-    --accent-ink: #3730a3;
-    --accent-soft: #eef0fe;
-    --gold: #a45c07;
-    --gold-bright: #c2770c;
-    --gold-soft: #fbf1e0;
-    --good: #2f7d54;
-    --good-soft: #e6f4ec;
-    --shadow: 0 10px 30px rgb(16 23 40 / 8%);
-    --shadow-lg: 0 22px 50px rgb(16 23 40 / 12%);
+    --ground: #f4f4f2;
+    --paper: #ffffff;
+    --surface-2: #f1f1ef;
+    --ink: #1d1d1f;
+    --ink-soft: #4b4b50;
+    --muted: #8a8a90;
+    --line: #e4e4e6;
+    --line-strong: #cfcfd4;
+    --rule: #1d1d1f;
+    --band: #232326;
+    --band-ink: #f3f3f4;
+    --band-soft: #b9b9bf;
+    --band-line: #3e3e43;
+    --yellow: #f5b71e;
+    --yellow-deep: #b97f00;
+    --yellow-soft: #fff4d4;
+    --link: #1d1d1f;
+    --serif: "Noto Serif KR", "Batang", "AppleMyungjo", serif;
+    --sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", system-ui, sans-serif;
+    --mono: "Cascadia Code", "SFMono-Regular", Consolas, ui-monospace, monospace;
+    --shadow: 0 14px 30px rgb(0 0 0 / 10%);
   }
   :root[data-theme="light"] { color-scheme: light; }
   @media (prefers-color-scheme: dark) {
-    :root {
-      --ground: #090e1a;
-      --surface: #111a2e;
-      --surface-2: #0d1526;
-      --ink: #e8ecf6;
-      --ink-soft: #c2cbdc;
-      --muted: #93a0b8;
-      --line: #1e2942;
-      --line-strong: #2a3653;
-      --accent: #8ea2ff;
-      --accent-ink: #aab7ff;
-      --accent-soft: #17213e;
-      --gold: #e6ad55;
-      --gold-bright: #f0bd6a;
-      --gold-soft: #231a0d;
-      --good: #6dd39b;
-      --good-soft: #10261a;
-      --shadow: 0 10px 30px rgb(0 0 0 / 35%);
-      --shadow-lg: 0 22px 50px rgb(0 0 0 / 45%);
+    :root:not([data-theme="light"]) {
+      --ground: #141416; --paper: #1c1c1f; --surface-2: #232327; --ink: #ededef; --ink-soft: #c3c3c8; --muted: #8e8e95;
+      --line: #2e2e33; --line-strong: #44444a; --rule: #ededef; --band: #0d0d0f; --band-line: #2e2e33;
+      --yellow-deep: #f5b71e; --yellow-soft: #2a2310; --link: #f5c44a; --shadow: 0 14px 30px rgb(0 0 0 / 40%);
     }
   }
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --ground: #090e1a;
-    --surface: #111a2e;
-    --surface-2: #0d1526;
-    --ink: #e8ecf6;
-    --ink-soft: #c2cbdc;
-    --muted: #93a0b8;
-    --line: #1e2942;
-    --line-strong: #2a3653;
-    --accent: #8ea2ff;
-    --accent-ink: #aab7ff;
-    --accent-soft: #17213e;
-    --gold: #e6ad55;
-    --gold-bright: #f0bd6a;
-    --gold-soft: #231a0d;
-    --good: #6dd39b;
-    --good-soft: #10261a;
-    --shadow: 0 10px 30px rgb(0 0 0 / 35%);
-    --shadow-lg: 0 22px 50px rgb(0 0 0 / 45%);
+    --ground: #141416; --paper: #1c1c1f; --surface-2: #232327; --ink: #ededef; --ink-soft: #c3c3c8; --muted: #8e8e95;
+    --line: #2e2e33; --line-strong: #44444a; --rule: #ededef; --band: #0d0d0f; --band-line: #2e2e33;
+    --yellow-deep: #f5b71e; --yellow-soft: #2a2310; --link: #f5c44a; --shadow: 0 14px 30px rgb(0 0 0 / 40%);
   }
 
   * { box-sizing: border-box; }
+  html { scroll-padding-top: 76px; }
   body {
-    margin: 0;
-    font-family: var(--sans);
-    color: var(--ink);
-    background: var(--ground);
-    font-size: 17px;
-    line-height: 1.82;
-    -webkit-font-smoothing: antialiased;
+    margin: 0; background: var(--ground); color: var(--ink); font-family: var(--sans);
+    font-size: 16.5px; line-height: 1.8; -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: anywhere;
   }
-  a { color: inherit; }
-  h1, h2, h3 { text-wrap: balance; margin: 0; }
-  .tnum { font-variant-numeric: tabular-nums; }
+  a { color: var(--link); }
+  h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
+  p { margin: 12px 0 0; }
+  .serif { font-family: var(--serif); font-weight: 900; letter-spacing: -.02em; }
+  .bar { display: block; width: 44px; height: 5px; background: var(--yellow); margin: 14px 0 18px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  .kicker { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .22em; color: var(--yellow); text-transform: uppercase; }
 
-  /* ── Hero (committed dark identity band) ─────────────────── */
-  .hero {
-    position: relative;
-    overflow: hidden;
-    background:
-      radial-gradient(120% 140% at 82% -10%, rgb(99 102 241 / 28%) 0%, transparent 55%),
-      radial-gradient(90% 120% at 0% 110%, rgb(180 120 30 / 16%) 0%, transparent 50%),
-      linear-gradient(150deg, #0b1120 0%, #131d36 55%, #1a2748 100%);
-    color: #f3f6ff;
-    border-bottom: 1px solid rgb(255 255 255 / 8%);
-  }
-  .hero::after {   /* faint tick-grid motif */
-    content: "";
-    position: absolute; inset: 0;
-    background-image:
-      linear-gradient(rgb(255 255 255 / 3.5%) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(255 255 255 / 3.5%) 1px, transparent 1px);
-    background-size: 34px 34px;
-    mask-image: radial-gradient(80% 80% at 70% 20%, #000 0%, transparent 75%);
-    pointer-events: none;
-  }
-  .hero-inner {
-    position: relative;
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 72px 24px 76px;
-  }
-  .eyebrow {
-    font-size: 12px; font-weight: 800;
-    letter-spacing: .2em; text-transform: uppercase;
-    margin: 0 0 18px;
-  }
-  .eyebrow.gold { color: var(--gold-bright); }
-  .hero h1 {
-    font-size: clamp(46px, 8vw, 76px);
-    font-weight: 800; letter-spacing: -.035em; line-height: .98;
-  }
-  .hero h1 .mark { color: #cdd6ff; }
-  .lede {
-    max-width: 46ch;
-    margin: 22px 0 0;
-    font-size: clamp(17px, 2.3vw, 21px);
-    line-height: 1.7;
-    color: #c3cde4;
-  }
-  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 9px;
-    padding: 13px 22px; border-radius: 12px;
-    font-weight: 700; font-size: 15px;
-    text-decoration: none; border: 1px solid transparent;
-    transition: transform .14s ease, background .14s ease, border-color .14s ease;
-  }
-  .btn span { transition: transform .14s ease; }
-  .btn-primary {
-    background: linear-gradient(180deg, #6366f1, #4f46e5);
-    color: #fff; box-shadow: 0 8px 22px rgb(79 70 229 / 42%);
-  }
-  .btn-primary:hover { transform: translateY(-2px); }
-  .btn-primary:hover span { transform: translateX(3px); }
-  .btn-ghost { color: #dbe3f7; border-color: rgb(255 255 255 / 22%); }
-  .btn-ghost:hover { background: rgb(255 255 255 / 8%); }
-  .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 26px; }
-  .chip {
-    font-size: 12.5px; font-weight: 800; letter-spacing: .04em;
-    padding: 6px 12px; border-radius: 999px;
-    color: #0b1120; background: var(--gold-bright);
-  }
-  .chip-muted {
-    font-size: 12.5px; font-weight: 600;
-    padding: 6px 12px; border-radius: 999px;
-    color: #b9c4dd; border: 1px solid rgb(255 255 255 / 16%);
-  }
-  .theme-toggle {
-    position: absolute; top: 22px; right: 24px;
-    width: 40px; height: 40px; border-radius: 11px;
-    border: 1px solid rgb(255 255 255 / 20%);
-    background: rgb(255 255 255 / 8%); color: #eaf0ff;
-    font-size: 17px; cursor: pointer; line-height: 1;
-    display: grid; place-items: center;
-  }
-  .theme-toggle:hover { background: rgb(255 255 255 / 16%); }
+  /* 위 메뉴 */
+  .topbar { position: sticky; top: 0; z-index: 30; background: var(--paper); border-bottom: 2px solid var(--rule); }
+  .topbar .wrap { display: flex; align-items: center; gap: 28px; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+  .brand .sq { width: 26px; height: 26px; background: var(--yellow); display: grid; place-items: center; font-family: var(--serif); font-weight: 900; color: #1d1d1f; }
+  .brand b { font-family: var(--serif); font-weight: 900; font-size: 18px; letter-spacing: -.01em; }
+  .nav { display: flex; gap: 22px; font-size: 14px; font-weight: 600; }
+  .nav a { text-decoration: none; color: var(--ink-soft); padding: 18px 0 16px; border-bottom: 3px solid transparent; }
+  .nav a:hover { color: var(--ink); }
+  .nav a.on { color: var(--ink); border-bottom-color: var(--yellow); }
+  .topbar .right { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+  .theme { width: 34px; height: 34px; border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink); cursor: pointer; font-size: 15px; }
 
-  /* ── Sticky step nav ─────────────────────────────────────── */
-  .stepnav {
-    position: sticky; top: 0; z-index: 20;
-    display: flex; gap: 4px; overflow-x: auto;
-    padding: 10px max(24px, calc((100% - 1080px) / 2 + 24px));
-    background: color-mix(in srgb, var(--ground) 82%, transparent);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
-    scrollbar-width: none;
-  }
-  .stepnav::-webkit-scrollbar { display: none; }
-  .stepnav a {
-    display: inline-flex; align-items: baseline; gap: 8px;
-    white-space: nowrap;
-    padding: 10px 15px; border-radius: 9px;
-    font-size: 15px; font-weight: 600; color: var(--muted);
-    text-decoration: none;
-    transition: color .14s ease, background .14s ease;
-  }
-  .stepnav a b { font-weight: 800; font-size: 12px; color: var(--gold); letter-spacing: .05em; }
-  .stepnav a:hover { color: var(--ink); background: var(--surface-2); }
-  .stepnav a.active { color: var(--accent); background: var(--accent-soft); }
-  .stepnav a.active b { color: var(--accent); }
+  /* 검정 띠 · 단추 · 모서리 틀 */
+  .band { position: relative; background: var(--band); color: var(--band-ink); overflow: hidden; }
+  .band .y { color: var(--yellow); }
+  .band .lede { color: var(--band-soft); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; font-weight: 800; font-size: 14.5px; text-decoration: none; border: 2px solid var(--yellow); color: var(--band-ink); }
+  .btn.solid { background: var(--yellow); color: #1d1d1f; }
+  .btn.line:hover { background: rgb(245 183 30 / 12%); }
+  .corner { position: absolute; width: 64px; height: 64px; border: 4px solid var(--yellow); pointer-events: none; }
+  .corner.tl { left: 24px; top: 24px; border-right: 0; border-bottom: 0; }
+  .corner.br { right: 24px; bottom: 24px; border-left: 0; border-top: 0; }
 
-  /* ── Layout ──────────────────────────────────────────────── */
-  .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-  section { padding: 66px 0 8px; scroll-margin-top: 64px; }
-  section + section { border-top: 1px solid var(--line); }
-  .sec-head { margin-bottom: 34px; }
-  .sec-kicker {
-    display: inline-flex; align-items: center; gap: 9px;
-    font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
-    color: var(--accent); margin-bottom: 12px;
-  }
-  .sec-kicker .n {
-    font-family: var(--mono); font-size: 12px;
-    color: var(--gold); font-variant-numeric: tabular-nums;
-  }
-  .sec-head h2 { font-size: clamp(25px, 3.6vw, 34px); font-weight: 800; letter-spacing: -.02em; }
-  .sec-head p { max-width: 66ch; margin: 14px 0 0; color: var(--ink-soft); font-size: 17.5px; }
+  /* 글 조각 */
+  code { font-family: var(--mono); font-size: .88em; background: var(--surface-2); color: var(--ink); padding: 2px 6px; word-break: break-all; }
+  .ui { display: inline-block; padding: 0 7px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font-weight: 700; font-size: .92em; line-height: 1.55; white-space: nowrap; }
+  .msg { font-family: var(--mono); font-size: .9em; color: var(--ink); background: var(--surface-2); padding: 1px 6px; }
+  .mk { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #e11d48; color: #fff; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; vertical-align: 1px; }
 
-  /* ── Prep cards (centerpiece) ────────────────────────────── */
-  .prep-grid {
-    display: grid; gap: 16px;
-    grid-template-columns: repeat(auto-fit, minmax(272px, 1fr));
-  }
-  .card {
-    display: flex; flex-direction: column;
-    padding: 22px 22px 20px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    box-shadow: var(--shadow);
-    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
-  }
-  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--line-strong); }
-  .card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-  .card-num {
-    flex: none;
-    width: 40px; height: 40px; border-radius: 11px;
-    display: grid; place-items: center;
-    font-family: var(--mono); font-weight: 700; font-size: 15px;
-    color: var(--gold-bright); background: var(--gold-soft);
-    border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
-    font-variant-numeric: tabular-nums;
-  }
-  .card-src {
-    font-size: 11.5px; font-weight: 700; letter-spacing: .04em;
-    color: var(--muted); text-transform: uppercase;
-  }
-  .card h3 { font-size: 19.5px; font-weight: 700; letter-spacing: -.01em; margin-bottom: 9px; }
-  .card p { margin: 0; font-size: 15.5px; color: var(--ink-soft); line-height: 1.7; }
-  .card ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 9px; }
-  .card li { position: relative; padding-left: 18px; font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); }
-  .card li::before {
-    content: ""; position: absolute; left: 2px; top: 9px;
-    width: 6px; height: 6px; border-radius: 50%;
-    background: var(--accent);
-  }
-  .card li.warn { color: var(--gold); font-weight: 600; }
-  .card li.warn::before { background: var(--gold-bright); }
-  .feeds {
-    margin-top: 16px; padding-top: 14px;
-    border-top: 1px dashed var(--line-strong);
-    font-size: 14px; color: var(--muted);
-  }
-  .feeds b { color: var(--accent-ink); font-weight: 700; }
+  /* 알림 상자: 기본 노랑 · info 흰 바탕 검정 줄 · danger 검정 상자 */
+  .note { margin: 20px 0 0; padding: 14px 18px; border-left: 6px solid var(--yellow); background: var(--yellow-soft); color: var(--ink-soft); font-size: 15px; line-height: 1.7; }
+  .note b { font-family: var(--serif); font-weight: 900; color: var(--ink); }
+  .note.info { background: var(--paper); border: 1px solid var(--line); border-left: 6px solid var(--ink); }
+  .note.danger { background: var(--band); color: var(--band-soft); border-left-color: var(--yellow); }
+  .note.danger b { color: var(--yellow); }
 
-  code, .u {
-    font-family: var(--mono); font-size: .88em;
-    background: var(--surface-2); color: var(--accent-ink);
-    padding: 2px 6px; border-radius: 6px;
-    word-break: break-all;
-  }
-  .urlbox {
-    margin: 14px 0 0; padding: 12px 14px;
-    background: var(--surface-2); border: 1px solid var(--line);
-    border-radius: 10px;
-    font-family: var(--mono); font-size: 12.5px; color: var(--ink-soft);
-    overflow-x: auto; white-space: nowrap;
-  }
-  /* 트레이 우클릭 메뉴 지도 · 입력 확인 결과 예시 */
-  .codebox {
-    margin: 14px 0 0; padding: 14px 16px;
-    background: var(--surface-2); border: 1px solid var(--line);
-    border-radius: 12px;
-    font-family: var(--mono); font-size: 13px; line-height: 1.75; color: var(--ink-soft);
-    overflow-x: auto; white-space: pre;
-  }
-  .codebox b { color: var(--accent-ink); font-weight: 700; }
-
-  /* 트레이 우클릭 메뉴 모형 */
-  .menumock {
-    margin: 14px 0 0; max-width: 480px;
-    border: 1px solid var(--line); border-radius: 12px;
-    background: var(--surface); box-shadow: var(--shadow); overflow: hidden;
-  }
-  .mm-row { display: flex; align-items: center; gap: 10px; padding: 9px 14px; font-size: 15px; color: var(--ink-soft); }
-  .mm-row .mm-label { font-weight: 600; }
-  .mm-row .mm-arrow { margin-left: auto; color: var(--muted); font-size: 12px; }
-  .mm-row.accent { background: var(--accent-soft); }
-  .mm-row.accent .mm-label { color: var(--accent-ink); font-weight: 800; }
-  .mm-row .mm-note { margin-left: auto; font-size: 12.5px; color: var(--accent); white-space: nowrap; }
-  .mm-sep { height: 1px; background: var(--line); }
-
-  /* ── Numbered step list ──────────────────────────────────── */
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; counter-reset: s; }
-  .steps.two { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
-  .steps > li {
-    counter-increment: s;
-    position: relative; padding-left: 46px;
-    font-size: 16.5px; color: var(--ink-soft);
-  }
-  .steps > li::before {
-    content: counter(s); position: absolute; left: 0; top: -2px;
-    width: 30px; height: 30px; border-radius: 9px;
-    display: grid; place-items: center;
-    font-family: var(--mono); font-weight: 700; font-size: 13px;
-    color: var(--accent); background: var(--accent-soft);
-    font-variant-numeric: tabular-nums;
-  }
-  .steps > li b { color: var(--ink); font-weight: 700; }
-
-  /* ── Table (wizard fields / troubleshooting) ─────────────── */
-  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
-  table { width: 100%; border-collapse: collapse; font-size: 15px; background: var(--surface); }
-  thead th {
-    text-align: left; font-size: 12px; font-weight: 800;
-    letter-spacing: .04em; text-transform: uppercase; color: var(--muted);
-    padding: 13px 16px; background: var(--surface-2);
-    border-bottom: 1px solid var(--line); white-space: nowrap;
-  }
-  tbody td { padding: 15px 16px; border-bottom: 1px solid var(--line); color: var(--ink-soft); vertical-align: top; line-height: 1.65; }
+  /* 표 */
+  .tablewrap { margin: 18px 0 0; overflow-x: auto; background: var(--paper); border: 1px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; background: var(--paper); }
+  thead th { text-align: left; font-size: 11.5px; font-weight: 800; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; padding: 11px 14px; border-bottom: 3px solid var(--yellow); white-space: nowrap; background: var(--paper); }
+  tbody td { padding: 13px 14px; border-bottom: 1px solid var(--line); color: var(--ink-soft); vertical-align: top; line-height: 1.65; }
   tbody tr:last-child td { border-bottom: none; }
-  td b { color: var(--ink); font-weight: 700; }
-  .sec-badge {
-    display: inline-block; font-size: 11.5px; font-weight: 700;
-    padding: 3px 9px; border-radius: 999px;
-    color: var(--accent-ink); background: var(--accent-soft); white-space: nowrap;
-  }
+  td b { color: var(--ink); }
 
-  /* ── Figure (sheet screenshots) ──────────────────────────── */
-  .figure { margin: 4px 0 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
-  .figure .frame { overflow-x: auto; background: #fff; }
-  .figure img { display: block; min-width: 660px; width: 100%; height: auto; }
-  .figure figcaption { padding: 11px 16px; font-size: 13.5px; line-height: 1.6; color: var(--muted); border-top: 1px solid var(--line); background: var(--surface-2); }
+  /* 그림: 노란 블록을 뒤에 깐다 */
+  .figure { position: relative; margin: 26px 0 0 10px; }
+  .figure::before { content: ""; position: absolute; left: -10px; top: -10px; width: min(160px, 40%); height: min(110px, 45%); background: var(--yellow); }
+  .figure .frame { position: relative; overflow-x: auto; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .figure img { display: block; min-width: 640px; width: 100%; height: auto; }
+  .figure figcaption { position: relative; padding: 10px 2px 0; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
   .figure figcaption b { color: var(--ink); }
-  /* 번호 배지 — 스크린샷의 빨간 표시와 동일 */
-  .mk { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #e11d48; color: #fff; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
 
-  /* ── Callout ─────────────────────────────────────────────── */
-  .note {
-    display: flex; gap: 13px; align-items: flex-start;
-    margin: 22px 0 0; padding: 16px 18px;
-    border-radius: 13px; font-size: 15.5px; line-height: 1.7;
-    background: var(--gold-soft);
-    border: 1px solid color-mix(in srgb, var(--gold) 32%, transparent);
-    color: color-mix(in srgb, var(--gold) 72%, var(--ink));
+  /* 꼬리 */
+  footer.site { background: var(--band); color: var(--band-soft); margin-top: 56px; }
+  footer.site .wrap { display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; align-items: flex-start; padding-top: 30px; padding-bottom: 38px; font-size: 14px; line-height: 1.7; }
+  footer.site .brand { color: var(--band-ink); }
+  footer.site b { color: var(--band-ink); }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+  @media (max-width: 900px) { .nav { display: none; } }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 16px; }
+    .corner { display: none; }
+    .figure { margin-left: 6px; }
+    .figure::before { left: -6px; top: -6px; }
   }
-  .note .ic { flex: none; font-size: 17px; line-height: 1.4; }
-  .note b { color: var(--gold); }
-
-  .quote {
-    margin: 16px 0 0; padding: 14px 18px;
-    border-left: 3px solid var(--accent);
-    background: var(--surface-2); border-radius: 0 11px 11px 0;
-    font-size: 15px; line-height: 1.7; color: var(--ink-soft);
-  }
-  .quote strong { display: block; color: var(--ink); margin-bottom: 4px; }
-
-  .subhead { margin: 34px 0 16px; font-size: 19px; font-weight: 800; letter-spacing: -.01em; display: flex; align-items: center; gap: 10px; }
-  .subhead .tag { font-size: 12px; font-weight: 800; color: #fff; background: var(--accent); padding: 3px 10px; border-radius: 999px; letter-spacing: .03em; }
-  .subhead .tag.gold { background: var(--gold-bright); color: #0b1120; }
-
-  /* ── Footer ──────────────────────────────────────────────── */
-  footer {
-    margin-top: 50px; padding: 40px 0 56px;
-    border-top: 1px solid var(--line);
-    color: var(--muted); font-size: 14.5px; line-height: 1.75;
-  }
-  footer .container { display: flex; flex-wrap: wrap; gap: 18px 40px; justify-content: space-between; align-items: flex-start; }
-  footer b { color: var(--ink); }
-  .shield { max-width: 52ch; }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { animation: none !important; transition: none !important; }
-    .btn:hover, .card:hover { transform: none; }
+  /* 랜딩 */
+  .landing-hero .wrap { padding-top: 78px; padding-bottom: 96px; }
+  .landing-hero h1 { font-size: clamp(44px, 6.4vw, 76px); line-height: 1.05; margin-top: 14px; }
+  .landing-hero .lede { font-size: 18px; max-width: 44ch; margin: 0; }
+  .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: -48px; position: relative; z-index: 2; box-shadow: 0 22px 44px rgb(0 0 0 / 18%); }
+  .choice { display: flex; flex-direction: column; background: var(--paper); padding: 34px 34px 36px; border-top: 6px solid var(--yellow); }
+  .choice + .choice { border-left: 1px solid var(--line); }
+  .choice .n { font-family: var(--serif); font-weight: 900; font-size: 44px; color: var(--yellow); line-height: 1; }
+  .choice .kind { margin: 16px 0 0; font-size: 12px; font-weight: 800; letter-spacing: .16em; color: var(--muted); }
+  .choice h2 { font-size: 30px; margin-top: 4px; }
+  .choice p { color: var(--ink-soft); margin: 0; }
+  .choice dl { margin: 18px 0 0; font-size: 14.5px; }
+  .choice dt { font-size: 11.5px; font-weight: 800; letter-spacing: .16em; color: var(--muted); }
+  .choice dd { margin: 2px 0 0; }
+  .choice .btn { align-self: flex-start; margin-top: 24px; border-color: var(--ink); color: var(--ink); }
+  .choice .btn.solid { background: var(--yellow); border-color: var(--yellow); color: #1d1d1f; }
+  .moved { display: flex; gap: 14px; align-items: center; margin: 26px 0 0; font-size: 14.5px; color: var(--ink-soft); }
+  .moved .tag { flex: none; padding: 4px 10px; background: var(--band); color: var(--yellow); font-weight: 800; font-size: 12px; letter-spacing: .1em; }
+  .moved a { font-weight: 700; }
+  @media (max-width: 760px) {
+    .choices { grid-template-columns: 1fr; }
+    .choice + .choice { border-left: 0; border-top: 6px solid var(--yellow); }
   }
   @media (max-width: 560px) {
-    .hero-inner { padding: 56px 20px 60px; }
-    section { padding: 48px 0 4px; }
-    .container { padding: 0 20px; }
+    .landing-hero .wrap { padding-top: 52px; padding-bottom: 84px; }
+    .choice { padding: 26px 20px 28px; }
   }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="hero-inner">
-    <button class="theme-toggle" id="tt" aria-label="라이트/다크 전환" title="테마 전환">◐</button>
-    <p class="eyebrow gold">KIWOOM REST API · 자동매매</p>
-    <h1>아바타<span class="mark">.</span></h1>
-    <p class="lede">당신을 대신해 시장을 지켜보고 주문하는 <b>트레이 상주 자동매매 프로그램</b>.
-      다운로드부터 계좌 실행까지 다섯 단계로 안내합니다.</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="https://github.com/gbsmfather/avatar-releases/releases" target="_blank" rel="noopener">최신 버전 다운로드 <span>→</span></a>
-      <a class="btn btn-ghost" href="#prep">준비물부터 보기 ↓</a>
-    </div>
-    <div class="hero-meta">
-      <span class="chip">아바타 V3.8</span>
-      <span class="chip-muted">Windows · 설치 불필요(단일 exe)</span>
-      <span class="chip-muted">실전(실계좌) 동작</span>
-    </div>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./"><span class="sq">A</span><b>아바타 가이드</b></a>
+    <nav class="nav" aria-label="가이드">
+      <a href="web/">아바타웹</a><a href="avatar/">아바타(PC)</a>
+    </nav>
+    <div class="right"><button class="theme" id="theme" aria-label="라이트/다크 전환" title="테마 전환">◐</button></div>
   </div>
 </header>
 
-<nav class="stepnav" aria-label="단계 이동">
-  <a href="#prep"><b class="tnum">01</b> 준비물</a>
-  <a href="#sheet"><b class="tnum">02</b> 시트 설정</a>
-  <a href="#install"><b class="tnum">03</b> 다운로드·설치</a>
-  <a href="#add"><b class="tnum">04</b> 아바타 추가</a>
-  <a href="#run"><b class="tnum">05</b> 실행</a>
-  <a href="#stop"><b class="tnum">06</b> 종료</a>
-</nav>
+<section class="band landing-hero">
+  <span class="corner tl"></span>
+  <div class="wrap">
+    <p class="kicker">사용 가이드</p>
+    <h1 class="serif">아바타<br><span class="y">가이드</span></h1>
+    <span class="bar"></span>
+    <p class="lede">아바타는 브라우저로 쓰는 아바타웹과 PC 에 설치하는 아바타, 두 가지로 씁니다. 쓰는 쪽의 가이드를 여세요.</p>
+  </div>
+</section>
 
-<main>
-  <!-- 01 · 준비물 -->
-  <section id="prep" class="container">
-    <div class="sec-head">
-      <span class="sec-kicker"><span class="n">01</span> 시작 전 준비물</span>
-      <h2>아바타 추가에 필요한 자료 4가지</h2>
-      <p>모두 외부 서비스에서 발급·설정하는 값이라 시간이 걸릴 수 있습니다. <b>설치보다 먼저</b> 준비해 두면 계좌 등록이 한 번에 끝납니다.
-        각 카드가 만들어 내는 값이 곧 설정 마법사에 입력할 항목입니다.</p>
-    </div>
-
-    <div class="prep-grid">
-      <article class="card">
-        <div class="card-top">
-          <div class="card-num tnum">01</div>
-          <div><div class="card-src">Google Sheets</div></div>
-        </div>
-        <h3>구글 시트 사본 만들기</h3>
-        <p>아바타는 매매 대상·수량을 시트에서 읽고 상태를 기록합니다. 배포본 <b>“아바타 V3.8”</b>을 내 계정으로 복사해 씁니다.</p>
-        <ul>
-          <li>아래 <code>…/copy</code> 링크 접속 → <b>사본 만들기</b></li>
-          <li>열린 사본의 <b>주소창 URL 전체 복사</b></li>
-          <li class="warn">원본 URL이 아닌 <b>내 사본</b> URL이어야 함</li>
-        </ul>
-        <div class="urlbox">https://docs.google.com/spreadsheets/d/1Fu4cXOxdI_QGbNN-3sbXpk5SzvpvfLxuRbfYIhWDCsY/copy</div>
-        <div class="feeds">→ 마법사 <b>시트 URL</b></div>
-      </article>
-
-      <article class="card">
-        <div class="card-top">
-          <div class="card-num tnum">02</div>
-          <div><div class="card-src">Google Cloud Console</div></div>
-        </div>
-        <h3>서비스계정 JSON + 시트 공유</h3>
-        <p>사람 대신 <b>서비스계정</b>(로봇 계정)이 시트에 접근합니다. JSON 키를 받고, 그 계정을 시트에 공유해야 합니다.</p>
-        <ul>
-          <li><b>Sheets API</b> 사용 설정</li>
-          <li>서비스계정 생성 → <b>키 추가 → JSON</b> 다운로드</li>
-          <li>JSON의 <code>client_email</code> 을 시트에 <b>편집자로 공유</b></li>
-          <li class="warn">공유 누락 시 시트 접근 오류</li>
-        </ul>
-        <div class="feeds">→ 마법사 <b>서비스계정 JSON</b>(파일)</div>
-      </article>
-
-      <article class="card">
-        <div class="card-top">
-          <div class="card-num tnum">03</div>
-          <div><div class="card-src">openapi.kiwoom.com</div></div>
-        </div>
-        <h3>키움 앱키·시크릿키 + IP 등록</h3>
-        <p>주문·조회·시세를 키움 REST API로 처리합니다. 키를 발급받고 <b>실행할 PC의 IP를 등록</b>합니다.</p>
-        <ul>
-          <li class="warn"><b>계좌 등록이 먼저</b> — 그래야 키 발급 화면으로 진행</li>
-          <li>앱키·시크릿키 발급 <b>(다운로드 1회)</b></li>
-          <li>실행 PC <b>공인 IP 등록</b>(최대 10개)</li>
-          <li class="warn">미등록 IP 호출은 거부됨</li>
-        </ul>
-        <div class="feeds">→ 마법사 <b>앱키</b> · <b>시크릿키</b></div>
-      </article>
-
-      <article class="card">
-        <div class="card-top">
-          <div class="card-num tnum">04</div>
-          <div><div class="card-src">Telegram</div></div>
-        </div>
-        <h3>텔레그램 봇 토큰 + chat_id</h3>
-        <p>실행·체결 알림과 원격 명령에 씁니다. 봇을 만들고 내 대화 id를 확인합니다.</p>
-        <ul>
-          <li><b>@BotFather</b> → <code>/newbot</code> → <b>봇 토큰</b></li>
-          <li>chat_id: 봇에 메시지 후 <code>getUpdates</code></li>
-          <li>또는 <b>@userinfobot</b> 으로 내 id 확인</li>
-        </ul>
-        <div class="feeds">→ 마법사 <b>봇 토큰</b> · <b>chat_id</b></div>
-      </article>
-    </div>
-
-    <div class="note">
-      <span class="ic">🔒</span>
-      <div><b>앱키·시크릿키·서비스계정 JSON·봇 토큰</b> 은 실제 계좌와 시트의 열쇠입니다. 타인과 공유하거나 공개된 곳에 올리지 마세요.</div>
-    </div>
-  </section>
-
-  <!-- 02 · 시트 설정 -->
-  <section id="sheet" class="container">
-    <div class="sec-head">
-      <span class="sec-kicker"><span class="n">02</span> 시트 설정</span>
-      <h2>사본을 만든 뒤, 딱 두 곳만 채웁니다</h2>
-      <p>준비물 1‑1에서 만든 <b>내 시트 사본</b>을 열어 <b>ITEM 시트</b>(전체 자금·거래 개수)와
-        <b>종목 탭</b>(종목별 설정)을 채웁니다. 노란 칸이 입력 칸이지만, <b>실제로 손대야 할 곳은 아래 번호로 표시한 칸뿐</b>입니다 —
-        회차표·수익률·금액 등 나머지는 전부 자동 계산됩니다.</p>
-    </div>
-
-    <div class="subhead"><span class="tag">ITEM</span> 시트 — 전체 설정</div>
-    <figure class="figure">
-      <div class="frame"><img src="assets/sheet-item.png" alt="ITEM 시트에서 작업개수(①)·투입원금(②)·배정비율(③) 입력 위치"></div>
-      <figcaption>빨간 표시가 입력 칸입니다 — <b>① 작업개수</b>, <b>② 투입원금</b>, <b>③ 배정비율</b>.</figcaption>
-    </figure>
-    <p style="margin:15px 0 0; color:var(--ink-soft); font-size:16px">그리고 시트를 <b>아래로 스크롤</b>하면 나오는 성과 집계 구역에 <b>④ 시작날짜</b>가 있습니다.</p>
-    <figure class="figure" style="margin-top:12px">
-      <div class="frame"><img src="assets/sheet-item-date.png" alt="ITEM 시트 A39 시작날짜 입력 위치"></div>
-      <figcaption><b>④ 시작날짜</b> — 성과 집계 시작일 (시트의 <code>A39</code> 칸).</figcaption>
-    </figure>
-    <div class="tablewrap" style="margin-top:16px">
-      <table>
-        <thead><tr><th>표시</th><th>칸</th><th>무엇인가</th><th>넣을 값</th></tr></thead>
-        <tbody>
-          <tr><td><span class="mk">1</span></td><td><b>작업개수</b></td><td>작업표에서 <b>위에서부터 이 개수만큼만</b> 거래합니다</td><td>운용할 종목 수 (예: <code>2</code> → 위 2개 종목만)</td></tr>
-          <tr><td><span class="mk">2</span></td><td><b>투입원금</b></td><td>이 계좌에 <b>실제로 투입한 원금</b></td><td>투입 금액 (예: <code>$20,000</code>)</td></tr>
-          <tr><td><span class="mk">3</span></td><td><b>배정비율</b></td><td>각 종목에 <b>배분할 비중</b> (작업표 종목별)</td><td>원하는 비율(%) — 종목별로 조정</td></tr>
-          <tr><td><span class="mk">4</span></td><td><b>시작날짜</b></td><td>성과 집계를 <b>시작할 날짜</b> (<code>A39</code>)</td><td>운용 시작일 (예: <code>2026-07-27</code>)</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="note"><span class="ic">💡</span><div><b>나머지는 건드리지 마세요.</b> 계좌번호·배정금액·수익률 등은 자동이고, <b>종목 티커는 종목 탭에서 자동으로 가져옵니다</b>. ‘작동/멈춤’ 칸은 아바타 실행 상태 표시일 뿐입니다.</div></div>
-
-    <div class="subhead" style="margin-top:40px"><span class="tag">종목 탭</span> Dragon · Tiger · Lamb — 종목별 설정</div>
-    <p style="margin:0 0 14px; color:var(--ink-soft); font-size:16px">운용할 종목 수만큼 탭을 씁니다(예: 2종목이면 Dragon·Tiger). 각 탭에서 <b>아래 4칸만</b> 설정합니다.</p>
-    <figure class="figure">
-      <div class="frame"><img src="assets/sheet-symbol.png" alt="종목 탭에서 Symbol(①), 시작날짜(②), Tier 분할(③), 첫매수가(④) 입력 위치"></div>
-      <figcaption>종목 탭 맨 위 노란 칸 — <b>① Symbol</b>, <b>② 시작날짜</b>, <b>③ Tier 분할</b>, <b>④ 첫매수가</b>.</figcaption>
-    </figure>
-    <div class="tablewrap" style="margin-top:14px">
-      <table>
-        <thead><tr><th>표시</th><th>칸</th><th>무엇인가</th><th>넣을 값</th></tr></thead>
-        <tbody>
-          <tr><td><span class="mk">1</span></td><td><b>Symbol</b></td><td>이 탭에서 거래할 <b>종목 티커</b></td><td>원하는 종목 (예: <code>SOXL</code>)</td></tr>
-          <tr><td><span class="mk">2</span></td><td><b>Start Date</b> <span style="color:var(--muted)">시작날짜</span></td><td>매매 <b>시작일</b> — 히스토리 기록에 사용</td><td><b>반드시 입력</b> (예: <code>2025-01-01</code>)</td></tr>
-          <tr><td><span class="mk">3</span></td><td><b>Tier 분할</b></td><td>분할 회차 수</td><td>수정 가능하나 <b>40 권장(그대로 두기)</b></td></tr>
-          <tr><td><span class="mk">4</span></td><td><b>첫매수가</b></td><td>첫 매수 기준 가격</td><td><b>현재 주가</b>를 입력</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="note"><span class="ic">⚠️</span><div><b>회차표(5행 아래의 사다리)는 사용하지 않습니다</b> — 자동 표시용이니 건드리지 마세요. 종목을 바꾸려면 그 탭의 <b>Symbol</b>만 바꾸면 ITEM에 자동 반영됩니다.</div></div>
-    <div class="note"><span class="ic">💡</span><div><b>무매(선택)</b>는 같은 탭 오른쪽 <b>W열</b>에서 종목별로 켜고 끕니다 — 아래 <a href="#mumae">05 실행 › 무매</a> 참고.</div></div>
-  </section>
-
-  <!-- 03 · 설치 -->
-  <section id="install" class="container">
-    <div class="sec-head">
-      <span class="sec-kicker"><span class="n">03</span> 다운로드 &amp; 설치</span>
-      <h2>받아서 실행하면 트레이에 상주합니다</h2>
-      <p>이 프로그램은 설치가 필요 없는 <b>단일 실행 파일</b>(포터블 exe)입니다. 창이 없는 트레이 앱이라, 모든 조작은 트레이 아이콘 <b>우클릭 메뉴</b>에서 합니다.</p>
-    </div>
-    <div class="subhead"><span class="tag">3-1</span> 파일 받기</div>
-    <ol class="steps two">
-      <li><b>릴리즈 페이지</b>를 엽니다.
-        <div class="urlbox">https://github.com/gbsmfather/avatar-releases/releases</div></li>
-      <li>맨 위 <b>최신 릴리즈</b>의 <b>Assets</b>(첨부 파일) 목록에서 <code>Avatar.exe</code> 를 클릭해 내려받습니다. 브라우저가 막으면 <b>[유지]/[계속]</b> — 서명이 없는 배포 파일이라 나오는 경고입니다.</li>
-      <li>받은 파일을 원하는 폴더(예: <code>C:\Avatar\</code>)에 둡니다. 바탕화면 바로가기를 만들어 두면 편합니다.</li>
-    </ol>
-
-    <div class="subhead" style="margin-top:34px"><span class="tag">3-2</span> 처음 실행 — 화면에 무엇이 뜨는지</div>
-    <ol class="steps two">
-      <li><code>Avatar.exe</code> 를 <b>더블클릭</b>합니다.</li>
-      <li><b>“Windows의 PC 보호”</b>(SmartScreen) 파란 창이 뜨면 <b>[추가 정보]</b> → 그때 나타나는 <b>[실행]</b>. 보통 처음 한 번만 뜹니다.</li>
-      <li><b>검은 콘솔 창</b>이 떠서 <code>Avatar 준비 중...</code> → <code>Avatar 1.18.0 실행</code> 이 지나갑니다. 첫 실행은 본체를 푸느라 <b>수십 초</b> 걸릴 수 있고, 끝나면 <b>저절로 닫힙니다</b> — 닫히는 것이 정상입니다.</li>
-      <li>트레이에 <b>아바타 아이콘</b>이 생기고 잠시 뒤 <b>풍선 알림</b>이 한 번 뜹니다 — “아바타가 트레이에서 실행 중입니다…”.</li>
-      <li>아이콘이 안 보이면 <code>^</code>(숨겨진 아이콘 표시) 안을 확인하고, <b>작업표시줄로 끌어다 놓아</b> 꺼내 두세요. 아이콘 색과 툴팁이 곧 상태 표시입니다.</li>
-    </ol>
-    <div class="tablewrap" style="margin-top:18px">
-      <table>
-        <thead><tr><th>실행했는데 이런 게 뜬다면</th><th>뜻 · 할 일</th></tr></thead>
-        <tbody>
-          <tr><td>검은 창이 떴다 닫히고 트레이 아이콘이 생김</td><td>정상입니다</td></tr>
-          <tr><td><code>Avatar 가 이미 실행 중입니다. 트레이 아이콘을 확인하세요.</code></td><td>이미 떠 있어 중복 실행이 막힌 것 — <code>^</code> 안까지 트레이를 확인하세요</td></tr>
-          <tr><td>검은 창은 닫혔는데 아이콘이 끝내 안 보임</td><td>백신 차단 가능성 — <code>%LOCALAPPDATA%\Avatar\bootstrap.log</code> 의 마지막 줄 확인 후 다시 실행</td></tr>
-          <tr><td><code>Avatar 앱을 준비하지 못했습니다…</code></td><td>디스크 공간·권한 문제 — 공간을 확보한 뒤 다시 실행</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="subhead" style="margin-top:34px"><span class="tag">3-3</span> 트레이 메뉴 한눈에 보기</div>
-    <p style="margin:0 0 14px; color:var(--ink-soft); font-size:16px">아이콘을 우클릭하면 아래 메뉴가 나옵니다. <code>▸</code> 가 붙은 항목은 마우스를 올리면 하위 목록이 펼쳐집니다.
-      <b>처음이라면 ④ “아바타 추가…” 하나만 쓰면 됩니다.</b></p>
-    <div class="menumock">
-      <div class="mm-row"><span class="mk">1</span><span class="mm-label">아바타</span><span class="mm-arrow">▸</span></div>
-      <div class="mm-row"><span class="mk">2</span><span class="mm-label">자동 시작</span><span class="mm-arrow">▸</span></div>
-      <div class="mm-row"><span class="mk">3</span><span class="mm-label">정산(랩업)</span><span class="mm-arrow">▸</span></div>
-      <div class="mm-sep"></div>
-      <div class="mm-row accent"><span class="mk">4</span><span class="mm-label">아바타 추가…</span><span class="mm-note">← 계좌 등록은 여기서 시작</span></div>
-      <div class="mm-row"><span class="mk">5</span><span class="mm-label">이름 변경</span><span class="mm-arrow">▸</span></div>
-      <div class="mm-row"><span class="mk">6</span><span class="mm-label">아바타 삭제…</span><span class="mm-arrow">▸</span></div>
-      <div class="mm-sep"></div>
-      <div class="mm-row"><span class="mk">7</span><span class="mm-label">업데이트 확인</span></div>
-      <div class="mm-sep"></div>
-      <div class="mm-row"><span class="mk">8</span><span class="mm-label">종료</span></div>
-    </div>
-    <div class="tablewrap" style="margin-top:16px">
-      <table>
-        <thead><tr><th>표시</th><th>메뉴</th><th>하는 일</th></tr></thead>
-        <tbody>
-          <tr><td><span class="mk">1</span></td><td><b>아바타</b></td><td>등록한 계좌 목록. 이름을 클릭하면 <b>시작</b>, 실행 중인 계좌를 클릭하면 <b>중지</b>(실행 중이면 ✓)</td></tr>
-          <tr><td><span class="mk">2</span></td><td><b>자동 시작</b></td><td>트레이가 뜰 때 함께 시작할 계좌를 체크</td></tr>
-          <tr><td><span class="mk">3</span></td><td><b>정산(랩업)</b></td><td>지금 바로 당일 정산을 시트에 기록(미체결 취소 없음)</td></tr>
-          <tr><td><span class="mk">4</span></td><td><b>아바타 추가…</b></td><td>설정 마법사를 열어 계좌를 등록 — 아래 <b>04</b></td></tr>
-          <tr><td><span class="mk">5</span></td><td><b>이름 변경</b></td><td>계좌 표시 이름 바꾸기(중지 상태 계좌만)</td></tr>
-          <tr><td><span class="mk">6</span></td><td><b>아바타 삭제…</b></td><td>계좌를 영구 삭제(중지 상태 계좌만)</td></tr>
-          <tr><td><span class="mk">7</span></td><td><b>업데이트 확인</b></td><td>새 버전을 즉시 확인 — <b>[예/아니오]</b> 창이 뜹니다</td></tr>
-          <tr><td><span class="mk">8</span></td><td><b>종료</b></td><td>트레이 종료. 실행 중인 계좌가 있으면 비활성 — <b>06</b></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="note"><span class="ic">💡</span><div>계좌를 아직 하나도 등록하지 않았다면 ①②③⑤⑥ 의 하위 목록에는 <b>“등록된 아바타 없음”</b> 만 보입니다 — 고장이 아니라 정상입니다. ④ 로 계좌를 추가하면 목록에 나타납니다.</div></div>
-    <div class="note"><span class="ic">🔄</span><div><b>업데이트는 자동입니다.</b> 트레이는 매 거래일 <b>장 시작 전 조용한 시간</b>(매매 세션이 없는 프리장 대기 중 — 한국 시간 여름 16:20~16:50, 겨울 17:20~17:50)에 새 버전을 확인하고, 있으면 <b>묻지 않고 바로</b> 실행 중인 계좌를 정리·종료하고 업데이트한 뒤 <b>자동으로 다시 시작</b>합니다. 실패하면 그 시간 안에서 5분 뒤 다시 시도합니다(하루 최대 3회). 결과는 등록된 <b>모든 계좌의 텔레그램 봇</b>으로 옵니다 — <b>“✅ Avatar 업데이트 완료: v… → v…”</b> 또는 <b>“⚠️ … 적용하지 못했습니다”</b>. 그 시간에 PC가 꺼져 있었으면 프리장 시작 때 <b>“ℹ️ … 새 버전 v… 이(가) 아직 적용되지 않았습니다”</b>가 옵니다. 지금 바로 확인하려면 ⑦ <b>업데이트 확인</b>을 누르세요 — 직접 누른 경우엔 [예/아니오] 창이 뜹니다.</div></div>
-  </section>
-
-  <!-- 04 · 아바타 추가 -->
-  <section id="add" class="container">
-    <div class="sec-head">
-      <span class="sec-kicker"><span class="n">04</span> 아바타 추가 · 설정 마법사</span>
-      <h2>준비한 값을 넣어 계좌를 등록</h2>
-      <p>등록은 <b>브라우저로 열리는 설정 페이지</b>에서 합니다. 트레이 <b>우클릭 → “아바타 추가…”</b> 를 누르면
-        기본 브라우저에 새 탭이 열리고 <b>“새 아바타 추가”</b> 페이지가 뜹니다. 주소는 <code>http://127.0.0.1:&lt;임의 번호&gt;/</code> —
-        <b>내 컴퓨터 안에서만 열리는 임시 페이지</b>라 입력값이 인터넷으로 나가지 않습니다.</p>
-    </div>
-    <div class="note"><span class="ic">💡</span><div>메뉴의 <b>“아바타 추가…”</b> 가 <b>흐리게(비활성)</b> 보이면 설정 페이지가 <b>이미 열려 있다</b>는 뜻입니다. 열어 둔 탭을 찾아 쓰거나, 그 탭에서 <b>[취소]</b> 를 누르면 곧바로 다시 열 수 있습니다(탭만 닫았다면 최대 <b>31분</b> 뒤 자동 정리). 탭이 아예 안 열리면 기본 브라우저가 지정돼 있는지 확인하세요.</div></div>
-
-    <div class="subhead" style="margin-top:34px"><span class="tag">4-1</span> 화면 구성 — 어디에 무엇을 넣나</div>
-    <figure class="figure">
-      <div class="frame"><img src="assets/setup-wizard.png" alt="설정 마법사 입력 화면 — ①이름 ②앱키 ③시크릿키 ④봇 토큰 ⑤chat_id ⑥시트 URL ⑦서비스계정 JSON ⑧입력 확인 ⑨저장"></div>
-      <figcaption>네 묶음(<b>아바타 · 키움 · 텔레그램 · 구글 시트</b>)으로 나뉩니다. <code>· 필수</code> 가 붙은 칸은 모두 채워야 합니다.</figcaption>
-    </figure>
-    <div class="tablewrap" style="margin-top:16px">
-      <table>
-        <thead><tr><th>표시</th><th>칸</th><th>넣을 값</th><th>출처</th></tr></thead>
-        <tbody>
-          <tr><td><span class="mk">1</span></td><td><b>이름</b> <span class="sec-badge">아바타</span></td><td>트레이에 표시될 계좌 이름 (예: <code>아바타A</code>) — 설정 폴더 이름도 이 값으로 만들어집니다</td><td>자유</td></tr>
-          <tr><td><span class="mk">2</span></td><td><b>앱키</b> <span class="sec-badge">키움</span></td><td>키움 App Key</td><td>준비물 03</td></tr>
-          <tr><td><span class="mk">3</span></td><td><b>시크릿키</b> <span class="sec-badge">키움</span></td><td>키움 Secret Key</td><td>준비물 03</td></tr>
-          <tr><td><span class="mk">4</span></td><td><b>봇 토큰</b> <span class="sec-badge">텔레그램</span></td><td><code>8123456789:AAH…</code> 형태 <b>전체</b></td><td>준비물 04</td></tr>
-          <tr><td><span class="mk">5</span></td><td><b>chat_id</b> <span class="sec-badge">텔레그램</span></td><td>숫자만 (예: <code>123456789</code>)</td><td>준비물 04</td></tr>
-          <tr><td><span class="mk">6</span></td><td><b>시트 URL</b> <span class="sec-badge">구글 시트</span></td><td>내 시트 사본 주소 <b>전체</b></td><td>준비물 01</td></tr>
-          <tr><td><span class="mk">7</span></td><td><b>서비스계정 JSON</b> <span class="sec-badge">구글 시트</span></td><td><b>[파일 선택]</b> 을 눌러 받아 둔 JSON 파일을 지정</td><td>준비물 02</td></tr>
-          <tr><td><span class="mk">8</span></td><td><b>[입력 확인]</b></td><td>입력값을 실제로 검사합니다 (저장은 되지 않습니다)</td><td>—</td></tr>
-          <tr><td><span class="mk">9</span></td><td><b>[저장]</b></td><td>검사가 끝났으면 계좌를 등록합니다</td><td>—</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="note"><span class="ic">💡</span><div>키·토큰은 붙여넣기를 눈으로 확인하라고 <b>가리지 않고 평문으로 보입니다</b>. 복사할 때 <b>앞뒤 공백이나 줄바꿈이 섞이지 않게</b> 하세요 — 가장 흔한 실패 원인입니다. ⑦ 의 JSON 은 설정 안으로 <b>내용이 복사되어</b> 저장되므로, 저장한 뒤에는 원본 파일을 옮기거나 지워도 됩니다.</div></div>
-
-    <div class="subhead" style="margin-top:34px"><span class="tag">4-2</span> [입력 확인] — 결과 읽는 법</div>
-    <p style="margin:0 0 14px; color:var(--ink-soft); font-size:16px"><b>[저장] 전에 반드시 [입력 확인]을 누르세요.</b> 형식만 보는 것이 아니라
-      <b>키움·텔레그램·구글 시트에 실제로 접속</b>해 봅니다(몇 초 걸립니다). 결과는 화면 아래 상자에 줄마다 나옵니다.</p>
-    <figure class="figure">
-      <div class="frame"><img src="assets/setup-check.png" alt="입력 확인 결과 화면 — 통과 3줄과 실패 3줄"></div>
-      <figcaption>일부러 가짜 값을 넣은 예 — 앞 세 줄은 <b>통과</b>, 뒤 세 줄이 <b>접속 실패</b>입니다.</figcaption>
-    </figure>
-    <p style="margin:16px 0 0; color:var(--ink-soft); font-size:16px">값이 모두 맞으면 <b>여섯 줄이 전부 “통과”</b> 로 나옵니다.</p>
-    <div class="codebox">통과 · 모든 필수 키 존재
-통과 · 임베드 서비스계정 — 이 이메일을 시트에 편집자로 공유: avatar-bot@….iam.gserviceaccount.com
-통과 · 로컬 설정 형식 검증 통과
-통과 · 시트 연결 성공: 아바타 V3.8의 사본
-통과 · 키움 토큰 발급 성공
-통과 · 텔레그램 봇 확인: @내봇이름 → chat 123456789</div>
-    <div class="note"><span class="ic">🔎</span><div>두 번째 줄의 <b>서비스계정 이메일</b>이 준비물 02에서 시트에 공유해 둔 그 주소인지, 네 번째 줄의 <b>시트 제목</b>이 내 사본 제목인지 눈으로 확인하세요. 엉뚱한 시트에 연결된 것을 여기서 잡을 수 있습니다.</div></div>
-    <div class="tablewrap" style="margin-top:16px">
-      <table>
-        <thead><tr><th>“실패” 메시지(앞부분)</th><th>원인 · 할 일</th></tr></thead>
-        <tbody>
-          <tr><td><code>TokenError: 토큰 발급 실패 … App Key와 Secret Key 검증에 실패했습니다</code></td><td>앱키·시크릿키가 틀렸거나 서로 바뀜. 공백 없이 다시 붙여넣기 (준비물 03)</td></tr>
-          <tr><td><code>HTTPError: 401 … /getMe</code></td><td>봇 토큰이 틀림 (준비물 04)</td></tr>
-          <tr><td><code>chat_id 도달 불가 …</code></td><td>chat_id 가 틀렸거나, 그 봇에게 <b>먼저 말을 건 적이 없음</b> (준비물 04)</td></tr>
-          <tr><td>시트 연결 실패 — 권한(403·PERMISSION_DENIED)</td><td>서비스계정 이메일을 시트에 <b>편집자</b>로 공유하지 않음 (준비물 02)</td></tr>
-          <tr><td>시트 연결 실패 — 없음(404·SpreadsheetNotFound)</td><td>시트 URL 이 틀림. <code>…/copy</code> 로 만든 <b>내 사본</b> 주소인지 확인 (준비물 01)</td></tr>
-          <tr><td><code>ValueError: Unable to load PEM file …</code></td><td>서비스계정 JSON 이 손상됐거나 다른 파일 — 준비물 02의 JSON 을 다시 지정</td></tr>
-          <tr><td><code>확인이 필요한 항목이 있습니다</code> + 항목 목록</td><td>비었거나 형식이 틀린 칸 — 목록에 적힌 칸만 고치면 됩니다</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="note"><span class="ic">⚠️</span><div>키움은 <b>실행할 PC의 공인 IP가 등록돼 있어야</b> 합니다(준비물 03). 여기서는 통과했는데 실행 후 조회가 계속 거부되면 IP 등록부터 확인하세요.</div></div>
-
-    <div class="subhead" style="margin-top:34px"><span class="tag">4-3</span> 저장 — 그리고 등록 확인</div>
-    <ol class="steps two">
-      <li><b>[저장]</b> 을 누릅니다.</li>
-      <li>아래에 <b>“저장했습니다. 이 창을 닫아도 됩니다.”</b> 가 뜨면 끝입니다 — <b>브라우저 탭은 직접 닫으세요</b>(설정용 임시 서버는 이미 닫혔습니다).</li>
-      <li>트레이 <b>우클릭 → “아바타”</b> 에 마우스를 올려 <b>방금 넣은 이름이 목록에 보이면</b> 등록 성공입니다.</li>
-      <li>설정은 <code>%APPDATA%\Avatar\&lt;이름&gt;</code> 폴더(<code>config.yaml</code>)에, 계좌 목록은 <code>%APPDATA%\Avatar\avatars.json</code> 에 저장됩니다 — <b>업데이트해도 보존</b>됩니다.</li>
-    </ol>
-    <div class="note"><span class="ic">💡</span><div>저장하지 않고 그만두려면 <b>[취소]</b> — 아무것도 저장되지 않고 설정 페이지가 닫힙니다. 여러 계좌를 운용하려면 <b>“아바타 추가…”</b> 를 계좌 수만큼 반복하면 됩니다.</div></div>
-
-    <div class="subhead" style="margin-top:34px"><span class="tag">4-4</span> 값을 잘못 넣었거나 나중에 바꾸고 싶다면</div>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>바꿀 것</th><th>방법</th></tr></thead>
-        <tbody>
-          <tr><td><b>이름만</b></td><td>계좌를 중지한 뒤 트레이 <b>우클릭 → “이름 변경”</b> — 설정·기록·자동 시작 여부는 그대로 유지됩니다</td></tr>
-          <tr><td><b>키·시트 주소 등</b></td><td>마법사는 <b>새로 추가하는 용도 전용</b>입니다. ① 계좌를 중지하고 <code>%APPDATA%\Avatar\&lt;이름&gt;\config.yaml</code> 을 메모장으로 열어 <code>APP_KEY</code>·<code>SECRET_KEY</code>·<code>TELEGRAM_TOKEN</code>·<code>TELEGRAM_CHATID</code>·<code>SPREADSHEET_URL</code> 을 고쳐 저장(기록 보존 — 권장) 또는 ② 중지 → <b>“아바타 삭제…”</b> 후 다시 추가(그 계좌 기록도 함께 삭제)</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 05 · 실행 -->
-  <section id="run" class="container">
-    <div class="sec-head">
-      <span class="sec-kicker"><span class="n">05</span> 아바타 실행</span>
-      <h2>계좌를 클릭하면 매매가 시작됩니다</h2>
-    </div>
-    <ol class="steps two">
-      <li>트레이 <b>우클릭 → “아바타”</b> 에 마우스를 올리면 등록된 계좌 목록이 나옵니다.</li>
-      <li>실행할 <b>계좌 이름을 클릭</b> — 시작되면 메뉴에 <b>체크 표시</b>가 붙습니다.</li>
-      <li>계좌가 켜지면 <b>텔레그램으로 “🔌 Avatar 켜졌습니다 (계좌 · v버전)”</b>가 옵니다 — 직접 켰을 때뿐 아니라 <b>PC 재시작 뒤 자동으로 다시 켜졌을 때·업데이트 뒤</b>에도 옵니다(어떤 버전으로 켜졌는지 보입니다). 매매 세션이 시작되면 <b>“🚶 Avatar 출근하는 중…”</b>(시트 불러오는 중), 시트 준비가 끝나면 <b>“본장에 Avatar v버전 출근했습니다”</b>(매매 준비 완료, 주간장이면 “주간장에 …”)가 이어서 옵니다.</li>
-      <li><b>장중</b>이면 시트 설정대로 매매, <b>장 마감</b>이면 접속만 하고 정산 후 대기합니다.</li>
-    </ol>
-    <div class="note"><span class="ic">📈</span><div>실행 상태·체결 이벤트는 <b>텔레그램</b>으로 통지되고 <b>구글 시트</b>에도 기록됩니다. 프로그램 창을 계속 열어둘 필요가 없습니다.</div></div>
-
-    <div class="subhead" style="margin-top:40px"><span class="tag">상태</span> 상태 한눈에 보기 — 트레이 아이콘에 마우스 올리기</div>
-    <p style="margin:0 0 14px; color:var(--ink-soft); font-size:16px">트레이 아이콘 위에 <b>마우스를 올리면</b> 계좌별 현재 상태가 한 줄로 나옵니다 (예: <code>Avatar — 아바타A ● 장중(남 213분)·미체결 3·시트 40초 전 / 아바타B ✓ 퇴근</code>). 아이콘 상태는 셋뿐입니다 — <b>원색(불꽃이 선명)</b> 정상, <b>색바램(반쯤 회색)</b> 이상(아래 <code>!</code> 항목이 하나라도 있음), <b>회색(불이 꺼짐)</b> 전부 중지. 별도의 초록/노랑 점이 붙는 게 아니라 <b>아이콘 자체의 선명도</b>가 달라지는 방식이라, 이상 상태(색바램)는 언뜻 봐서는 구분이 어려울 수 있습니다 — 정확한 상태는 마우스를 올려 툴팁으로 확인하세요.</p>
-    <p style="margin:0 0 14px; color:var(--ink-soft); font-size:16px">상태는 세 묶음으로 나뉩니다 — <b>실행 여부</b>, <b>정상 단계</b>(지금 뭘 하는 중인지), <b>이상</b>(<code>!</code> — 확인이 필요한 상태). 실행 후 툴팁에 뜨는 표시를 아래에서 찾으면 지금 어떤 상황인지 스스로 알 수 있습니다.</p>
-
-    <p style="margin:18px 0 8px; font-weight:800">① 실행 여부</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>표시</th><th>뜻</th><th>이렇게 하세요</th></tr></thead>
-        <tbody>
-          <tr><td><code>○ 중지</code></td><td>실행하지 않음</td><td>트레이 → "아바타" 에서 계좌를 클릭해 시작</td></tr>
-          <tr><td><code>○ 재시작 대기</code></td><td>업데이트·이름 변경으로 잠시 종료됨</td><td>곧 자동으로 다시 시작됩니다 — 기다리면 됩니다</td></tr>
-          <tr><td><code>◐ 외부 실행</code></td><td>트레이 관리 <b>밖</b>에서 돌고 있음 — 트레이가 비정상 종료됐다가 다시 뜬 경우 살아남은 아바타가 대표적. 매매는 되고 있지만 트레이로 중지·시작이 불가능</td><td>작업 관리자에서 해당 <code>avatar.exe</code> 를 종료한 뒤 트레이에서 다시 시작 (⚠️ 강제 종료라 미체결 취소·정산 없이 끊깁니다 — 장외 시간에 정리 권장)</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p style="margin:18px 0 8px; font-weight:800">② 정상 단계 (실행 중 — 아이콘 원색)</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>표시</th><th>뜻</th></tr></thead>
-        <tbody>
-          <tr><td><code>◔ 기동 중</code> / <code>◔ 시트 로딩</code></td><td>시작 직후 — 키움 접속·시트 첫 읽기 중. 보통 1~2분 안에 다음 단계로 넘어갑니다</td></tr>
-          <tr><td><code>● 프리장</code> / <code>● 장중(남 N분)</code> / <code>● 애프터</code> / <code>● 주간장</code></td><td>매매 사이클 진행 중. <code>·미체결 n</code>은 걸어둔 주문 수, <code>·시트 N초 전</code>은 시트를 마지막으로 읽은 시각</td></tr>
-          <tr><td><code>● 실행</code></td><td>단계 정보가 없는 실행체(구버전 아바타 등) — 예전 방식 표시</td></tr>
-          <tr><td><code>◑ 장외 대기</code> / <code>◑ 휴장 대기</code></td><td>장이 닫혀 있어 다음 장까지 대기 (휴장일이면 휴장 대기)</td></tr>
-          <tr><td><code>◑ 대기(장중)</code> 등</td><td>세션이 장중에 끝나 다음 사이클 재진입을 기다리는 중</td></tr>
-          <tr><td><code>◆ 퇴근 중</code></td><td>마감 절차 — 미체결 취소 중</td></tr>
-          <tr><td><code>◆ 랩업 중(n회차)</code></td><td>당일 정산을 시트에 기록 중 (수동 정산도 이 표시)</td></tr>
-          <tr><td><code>✓ 퇴근</code></td><td>오늘 정산까지 완료, 다음 장 대기</td></tr>
-          <tr><td><code>‖ 일시정지</code></td><td>텔레그램 <code>/pause</code> 또는 트레이 메뉴로 일시정지 — 매매하지 않음 (<code>/resume</code> 으로 재개)</td></tr>
-          <tr><td><code>◌ 정지 중</code></td><td>중지 명령을 받아 미체결을 취소하고 정리하는 중</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p style="margin:18px 0 8px; font-weight:800">③ 이상 (<code>!</code> — 아이콘 색바램)</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>표시</th><th>뜻</th><th>이렇게 하세요</th></tr></thead>
-        <tbody>
-          <tr><td><code>! 시트 N분 지연</code></td><td>시트를 15분 넘게 못 읽음</td><td>인터넷·구글 시트 접속 확인 후 텔레그램 <code>/reload</code></td></tr>
-          <tr><td><code>! 시트 갱신 없음</code></td><td>시트를 한 번도 못 읽음</td><td>시트 탭 구성(ITEM·종목 탭·RSI)·서비스계정 공유 확인. <code>/reload</code> 를 보내면 실패 원인이 응답으로 옵니다</td></tr>
-          <tr><td><code>! 시트 시각 미래(시계 확인)</code></td><td>기록된 시각이 미래 — PC 시계가 틀어졌을 가능성</td><td>Windows 설정에서 시간 자동 동기화</td></tr>
-          <tr><td><code>! 키움 조회 N분 지연</code></td><td>매매 중인데 키움 조회가 15분 넘게 없음 — 아바타 멈춤 의심</td><td>계좌를 중지 후 다시 시작</td></tr>
-          <tr><td><code>! 사이클 오류</code></td><td>직전 매매 사이클에서 오류</td><td>텔레그램 알림·<code>log</code> 폴더 확인, 반복되면 재시작</td></tr>
-          <tr><td><code>! 상태 조회 실패</code></td><td>트레이가 그 아바타의 상태 기록을 못 읽음</td><td>일시적이면 무시, 지속되면 계좌 재시작</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="subhead" style="margin-top:40px"><span class="tag">자동</span> 자동 시작 — 트레이가 뜰 때 계좌를 자동 실행</div>
-    <p style="margin:0 0 14px; color:var(--ink-soft); font-size:16px">매번 계좌를 손으로 클릭하지 않아도 됩니다. 자동 시작으로 표시해 두면 <b>트레이를 실행할 때 그 계좌가 함께 시작</b>됩니다.</p>
-    <ol class="steps">
-      <li>트레이 <b>우클릭 → “자동 시작”</b> 에 마우스를 올리면 계좌 목록이 나옵니다.</li>
-      <li><b>자동 시작할 계좌를 클릭</b>해 체크합니다(다시 클릭하면 해제).</li>
-      <li>설정은 <b>다음 트레이 실행부터</b> 적용됩니다 — 트레이가 뜨면 체크된 계좌가 자동 실행되고 <b>풍선 알림</b>으로 알려줍니다.</li>
-    </ol>
-    <div class="note"><span class="ic">💻</span><div><b>PC를 껐다 켜도 알아서 돌아옵니다.</b> 설치할 때 트레이가 <b>Windows 시작 프로그램에 등록</b>되므로 재부팅·전원 차단 뒤 로그인하면 트레이가 자동으로 뜨고, <b>꺼지기 직전에 돌고 있던 계좌</b>를 그대로 되살립니다(직접 중지해 둔 계좌는 되살리지 않습니다). 새벽에 Windows 업데이트가 PC를 재시작해도 그날 매매가 빠지지 않습니다. 자동 실행이 싫으면 <b>Windows 설정 &gt; 앱 &gt; 시작 프로그램</b>에서 끄면 됩니다.</div></div>
-
-    <div class="subhead" id="mumae" style="margin-top:40px"><span class="tag">무매</span> 무매 — 장 마감 종가 주문과 체결 기록</div>
-    <p style="margin:0 0 14px; color:var(--ink-soft); font-size:16px">무매는 같은 종목에서 아바타와 <b>별개로 도는 두 번째 규칙</b>입니다(무한매수법 변형). 값이 많이 빠졌을 때 종가 주문으로 평단을 낮추고, 오르면 조금씩 덜어냅니다. 종목 탭마다 켜고 끌 수 있고, 켜 두면 아바타가 장 마감 무렵 시트의 <b>무매 주문표</b>대로 주문을 내고 결과를 체결내역에 기록합니다.</p>
-    <figure class="figure" style="max-width:430px">
-      <div class="frame"><img src="assets/sheet-mumae.png" alt="종목 탭 W열 무매 칸 — ①무매 켜기 ②실행일 ③매수 주문표 ④매도 주문표" style="min-width:0"></div>
-      <figcaption>종목 탭 오른쪽 W~Y열 (배포 템플릿 Dragon 탭의 예시 값).</figcaption>
-    </figure>
-    <div class="tablewrap" style="margin-top:16px">
-      <table>
-        <thead><tr><th>표시</th><th>칸</th><th>무엇인가</th><th>할 일</th></tr></thead>
-        <tbody>
-          <tr><td><span class="mk">1</span></td><td><b>무매</b>(<code>W3</code>)</td><td>이 종목의 무매 켜기/끄기</td><td><code>1</code> 이면 켜짐, 비우거나 <code>0</code> 이면 꺼짐</td></tr>
-          <tr><td><span class="mk">2</span></td><td>실행일(<code>W5</code>)</td><td>오늘 무매 주문을 냈다는 표시 — 아바타가 적습니다</td><td><b>건드리지 마세요</b> — 지우면 그날 주문을 한 번 더 냅니다</td></tr>
-          <tr><td><span class="mk">3</span></td><td><b>★%LOC매수 · 평단LOC매수</b>(<code>W16:Y17</code>)</td><td>오늘 낼 매수 주문 — X열 가격, Y열 수량</td><td>시트가 계산합니다. 수량이 <code>0</code> 인 줄은 건너뜁니다</td></tr>
-          <tr><td><span class="mk">4</span></td><td><b>★%LOC매도</b>(<code>W18:Y18</code>)</td><td>오늘 낼 매도 주문 1건 — 분할을 다 쓰면 <code>MOC매도</code> 로 바뀝니다</td><td>시트가 계산합니다</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p style="margin:22px 0 10px; color:var(--ink); font-size:16.5px; font-weight:700">하루 동작</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>시점 (서머타임 / 겨울)</th><th>아바타가 하는 일</th><th>텔레그램</th></tr></thead>
-        <tbody>
-          <tr><td>본장 마감 1시간 전<br>(04:00 / 05:00 KST)</td><td>③·④대로 <b>LOC</b>(종가 지정가) 매수 최대 2건, 매도 1건(LOC 또는 <b>MOC</b> 종가 시장가)을 접수. 종목당 하루 1번(②에 날짜를 적음)</td><td><code>📋 무매3 주문 등록</code></td></tr>
-          <tr><td>본장 마감<br>(05:00 / 06:00 KST)</td><td>종가로 체결 여부가 정해집니다</td><td>—</td></tr>
-          <tr><td>마감 10분 뒤부터<br>(05:10 / 06:10 KST)</td><td>체결분을 그 종목의 <b>체결내역</b>(80행부터 쌓이는 원장)에 기록 — 퇴근 때까지 5분마다 다시 확인</td><td>— (퇴근 때 한 번에 알림)</td></tr>
-          <tr><td>퇴근<br>(06:00 / 07:00 KST)</td><td>그날 무매 체결 결과와, 체결마다 체결내역에 <b>몇 티어로 적었는지</b>(<code>📒 체결내역 20티어 매수로 기록</code>)를 한 통으로 요약</td><td><code>📊 무매3 체결 결과</code></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p style="margin:12px 0 0; color:var(--ink-soft); font-size:15px">무매는 <b>본장 전용</b>입니다 — 주간장에는 주문을 내지 않습니다.</p>
-
-    <p style="margin:22px 0 10px; color:var(--ink); font-size:16.5px; font-weight:700">체결내역에는 어떤 티어로 적히나</p>
-    <p style="margin:0 0 12px; color:var(--ink-soft); font-size:16px">아바타가 걸어 둔 <b>반대편 주문의 티어</b>로 적습니다. 현재티어가 21(21티어 매수·20티어 매도를 걸어 둔 상태)이라면:</p>
-    <div class="tablewrap" style="max-width:520px">
-      <table>
-        <thead><tr><th>무매 체결</th><th>체결내역에 추가되는 행</th></tr></thead>
-        <tbody>
-          <tr><td>매수</td><td><b>20티어 매수</b></td></tr>
-          <tr><td>매도</td><td><b>21티어 매도</b></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p style="margin:14px 0 0; color:var(--ink-soft); font-size:16px">시트는 티어마다 “가장 최근 매수 행이 가장 최근 매도 행보다 위에 있으면 보유”로 판정합니다. 이미 보유 중인 20티어에 매수 행을, 보유하지 않은 21티어에 매도 행을 더하면 이 판정이 바뀌지 않으므로 <b>아바타의 현재티어·주문 가격·수량은 그대로</b>입니다. (같은 방향인 21티어 매수로 적으면 현재티어가 22로 밀립니다.)</p>
-    <ul style="margin:12px 0 0; padding-left:22px; color:var(--ink-soft); font-size:15.5px; line-height:1.75">
-      <li>규칙상 <b>1티어</b>가 되는 경우 — 1티어만 보유 중일 때의 무매 매수, 아무 티어도 없을 때의 무매 매도 — 에는 <b>0티어</b>로 적습니다. 1티어 행은 Cycle 번호와 기간프리미엄을 움직여 모든 티어의 매수가가 바뀌기 때문입니다. 체결내역의 <b>0티어 행 = 사다리 밖 기록</b>이며 시트 계산에 영향을 주지 않습니다.</li>
-      <li>무매 <b>매도의 수익금</b>은 그 티어의 수익금·매도 횟수와 장기보유 계산에 들어갑니다.</li>
-      <li>체결된 수량과 체결가 그대로 적습니다(부분 체결은 체결분만, 미체결은 적지 않음).</li>
-    </ul>
-    <div class="note"><span class="ic">⚠️</span><div><b>알아둘 점</b> — 마감 10분 뒤부터 퇴근 사이에 아바타가 <b>꺼져 있으면</b> 그날 무매 체결은 체결내역에 적히지 않습니다(다음 날 소급하지 않음 — 체결 여부는 HTS나 <code>/orders</code> 로 확인). 끝내 적지 못한 체결은 퇴근 때 <code>⚠️ 무매3 체결을 체결내역에 적지 못했습니다</code> 로 알리며 직접 적을 <b>날짜·티어·ID(주문번호)</b> 를 함께 알려 줍니다 — 안내 그대로 적고, 같은 ID 행이 이미 있으면 적지 마세요. 무매 주문 가격이 아바타의 티어 주문 가격과 1센트까지 같으면 아바타가 그 체결을 티어 체결로 먼저 기록할 수 있습니다(이 경우에도 두 번 적지는 않습니다).</div></div>
-
-    <div class="subhead" style="margin-top:40px"><span class="tag">수동</span> 수동 매수·매도 — 아바타와 같은 계좌에서 직접 주문하기</div>
-    <p style="margin:0 0 14px; color:var(--ink-soft); font-size:16px">아바타가 운용 중인 계좌에서 HTS/MTS 로 직접 주문해도 됩니다. 아바타는 <b>자기가 낸 주문만 취소</b>하고, 직접 낸 주문은 관리 종목이라도 건드리지 않습니다(감지하면 텔레그램으로 하루 1회 알려줍니다). 퇴근·계좌 중지·<code>/cancelall</code> 때도 수동 주문은 남습니다 — 지우려면 직접 취소하거나 <code>/cancel &lt;주문번호&gt;</code>를 쓰세요.</p>
-    <div class="note"><span class="ic">⚠️</span><div><b>한 가지 규칙</b>: 수동 주문 가격을 <b>아바타의 회차(가이드) 가격과 겹치지 않게</b> 하세요. 같은 가격에 아바타 주문과 함께 걸리면 그 회차가 이중 체결될 수 있습니다(겹침이 감지되면 경고 알림이 옵니다). 수동 체결로 잔고·평단이 바뀌면 시트가 재계산하고 아바타가 자기 주문을 새 가격으로 다시 겁니다.</div></div>
-
-    <div class="subhead" style="margin-top:40px"><span class="tag">정산</span> 수동 정산 — 지금 바로 시트에 정산 기록하기</div>
-    <p style="margin:0 0 14px; color:var(--ink-soft); font-size:16px">당일 정산(랩업)은 장 마감 후 자동으로 돌지만, 원할 때 손으로도 돌릴 수 있습니다. 계좌 잔고·손익을 시트에 기록만 하며 <b>미체결 주문은 취소하지 않습니다</b>.</p>
-    <ol class="steps">
-      <li>트레이 <b>우클릭 → “정산(랩업)”</b> 에 마우스를 올려 계좌를 클릭합니다.</li>
-      <li>확인창에서 <b>[예]</b> 를 누르면 최대 2분 안에 실행되고, 결과는 <b>텔레그램</b>으로 옵니다(<code>✅ 수동 정산 완료</code>).</li>
-      <li><b>거래 세션 중에는 쓸 수 없습니다</b> — 메뉴에 <code>(거래 중)</code>으로 비활성 표시되고, 중지 상태면 <code>(중지)</code>로 표시됩니다(계좌를 먼저 시작). 같은 조건이 텔레그램 <code>/wrapup</code>에도 적용됩니다.</li>
-    </ol>
-
-    <div class="subhead" style="margin-top:40px"><span class="tag">이름</span> 이름 변경 — 계좌 표시 이름 바꾸기</div>
-    <p style="margin:0 0 14px; color:var(--ink-soft); font-size:16px">추가할 때 정한 이름은 나중에 바꿀 수 있습니다. <b>프로필 폴더도 새 이름으로 함께 바뀌며</b>, 설정·데이터·자동 시작 여부는 그대로 유지됩니다.</p>
-    <ol class="steps">
-      <li>바꿀 계좌를 먼저 <b>중지</b>합니다(실행 중인 계좌는 목록에 나오지 않습니다).</li>
-      <li>트레이 <b>우클릭 → “이름 변경”</b> 에 마우스를 올려 계좌를 클릭합니다.</li>
-      <li>브라우저에 작은 입력 창이 열립니다 — <b>새 이름을 입력하고 저장</b>하면 끝입니다.</li>
-    </ol>
-
-    <div class="subhead" style="margin-top:40px"><span class="tag">확인</span> 텔레그램으로 실행 확인</div>
-    <p style="margin:0 0 8px; color:var(--ink-soft); font-size:16px">아바타가 잘 돌고 있는지 <b>텔레그램 명령어</b>로 바로 확인할 수 있습니다. 준비물 1‑4에서 등록한 <b>내 대화(chat_id)</b>에서 명령을 보내면 봇이 답합니다 — 먼저 <code>/status</code> 를 보내보세요.</p>
-    <div class="quote"><strong><code>/status</code> 응답 예시</strong>▶️ 실행 중 · 모드: ⚠️ 실전 · 마지막 사이클: 22:31:04 · 최근 결과: 정상</div>
-
-    <div style="font-weight:800; margin:24px 0 10px; font-size:15px; color:var(--accent)">조회 · 확인 명령</div>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>명령어</th><th>설명</th></tr></thead>
-        <tbody>
-          <tr><td><code>/status</code></td><td>실행/일시정지 상태 · 모드 · 마지막 사이클 + <b>접수 중인 주문 · 오늘 체결</b> 요약 — <b>실행 확인의 핵심</b></td></tr>
-          <tr><td><code>/help</code></td><td>전체 명령 목록 보기</td></tr>
-          <tr><td><code>/balance</code></td><td>보유 잔고 (종목 · 수량 · 평단)</td></tr>
-          <tr><td><code>/deposit</code></td><td>주문가능금액(예수금)</td></tr>
-          <tr><td><code>/unfilled</code> [심볼]</td><td>미체결 주문 목록 (심볼 생략 시 전체)</td></tr>
-          <tr><td><code>/orders</code> [n]</td><td>최근 주문 원장 n건 (기본 10)</td></tr>
-          <tr><td><code>/quote</code> &lt;심볼&gt;</td><td>현재가 조회</td></tr>
-          <tr><td><code>/reload</code></td><td>시트를 완전히 새로 읽기 (시트를 손으로 고친 뒤 즉시 반영)</td></tr>
-          <tr><td><code>/log</code> [n]</td><td>최근 로그 n줄 (기본 30)</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div style="font-weight:800; margin:24px 0 10px; font-size:15px; color:var(--gold)">제어 · 주문 명령 <span style="font-weight:600; color:var(--muted); font-size:13px">— 실행 전 확인 버튼이 뜹니다</span></div>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>명령어</th><th>설명</th></tr></thead>
-        <tbody>
-          <tr><td><code>/pause</code> · <code>/resume</code></td><td>매매 일시정지 / 재개</td></tr>
-          <tr><td><code>/buy</code> · <code>/sell</code> &lt;심볼&gt; &lt;수량&gt; &lt;가격&gt; [유형]</td><td>수동 매수 / 매도 <b>(확인 필요)</b></td></tr>
-          <tr><td><code>/cancel</code> &lt;주문번호&gt; &lt;심볼&gt;</td><td>특정 주문 취소 <b>(확인 필요)</b></td></tr>
-          <tr><td><code>/cancelall</code> &lt;심볼&gt; &lt;매수|매도&gt;</td><td>한 종목의 방향 전체 취소 — <b>아바타가 낸 주문만</b> <b>(확인 필요)</b></td></tr>
-          <tr><td><code>/wrapup</code></td><td>수동 정산 — 잔고·손익을 시트에 즉시 기록, 미체결 취소 없음. <b>거래 세션 중에는 불가</b> <b>(확인 필요)</b></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="note"><span class="ic">🔒</span><div>명령은 준비물 1‑4에서 등록한 <b>chat_id(내 대화)에서만</b> 동작합니다(화이트리스트). <code>/buy</code>·<code>/cancel</code>·<code>/wrapup</code> 같은 실행 계열은 누르면 <b>확인 버튼</b>이 한 번 더 떠서 실수를 막아줍니다.</div></div>
-  </section>
-
-  <!-- 06 · 종료 -->
-  <section id="stop" class="container">
-    <div class="sec-head">
-      <span class="sec-kicker"><span class="n">06</span> 아바타 종료</span>
-      <h2>계좌 중지 → 앱 종료, 두 단계</h2>
-      <p>앱은 <b>실행 중인 계좌가 하나라도 있으면 종료되지 않도록</b> 막혀 있습니다 — 주문을 남긴 채 꺼지는 것을 방지합니다.</p>
-    </div>
-
-    <div class="subhead"><span class="tag gold">6-1</span> 계좌 중지 <span style="font-weight:600;font-size:14px;color:var(--muted)">— 미체결 자동 취소 포함</span></div>
-    <ol class="steps">
-      <li>트레이 <b>우클릭 → “아바타” → 실행 중(체크된) 계좌 클릭</b>.</li>
-      <li>확인창에서 <b>예</b> 를 누르면 중지가 시작됩니다.
-        <div class="quote"><strong>Avatar 계좌 중지 확인</strong>계좌 아바타 ‘○○’ 를 중지합니다. 미체결 주문이 있으면 모두 취소한 뒤 중지합니다. 중지하시겠습니까?</div></li>
-      <li><b>진행 창</b>이 아바타의 현재 단계(<code>미체결 취소 중…</code>, 랩업 중 등)를 실시간 표시하고, 정리가 끝나면 자동으로 닫힙니다.</li>
-    </ol>
-
-    <div class="subhead"><span class="tag">6-2</span> 트레이 종료</div>
-    <ol class="steps">
-      <li><b>모든 계좌를 중지</b>하면 트레이 <b>“종료”</b> 가 활성화됩니다. 실행 중이면 <b>“종료 (실행 중 계좌 중지 필요)”</b> 로 비활성입니다.</li>
-      <li><b>“종료”</b> 클릭 → 확인창에서 <b>예</b> → 트레이 앱이 종료되고 아이콘이 사라집니다.
-        <div class="quote"><strong>Avatar 종료 확인</strong>Avatar 트레이를 종료합니다. 종료하시겠습니까?</div></li>
-    </ol>
-    <div class="note"><span class="ic">⚠️</span><div>강제 종료·전원 차단 등 <b>정상 절차가 아닌 종료</b>에서는 미체결 자동 취소가 동작하지 않을 수 있습니다. 종료는 반드시 위 절차를 따르세요.</div></div>
-    <div class="note"><span class="ic">🗑️</span><div>더 이상 쓰지 않는 계좌는 <b>중지한 뒤</b> 트레이 <b>우클릭 → “아바타 삭제…”</b> 에서 지울 수 있습니다(확인창이 뜹니다). 실행 중인 계좌는 삭제 목록에 나타나지 않습니다.</div></div>
-  </section>
-
-  <!-- 부록 -->
-  <section id="faq" class="container">
-    <div class="sec-head">
-      <span class="sec-kicker"><span class="n">＋</span> 부록 · 문제 해결</span>
-      <h2>자주 겪는 문제</h2>
-    </div>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>증상</th><th>확인 · 해결</th></tr></thead>
-        <tbody>
-          <tr><td><b>트레이 아이콘이 안 보임</b></td><td>트레이의 <code>^</code>(숨겨진 아이콘 표시)를 눌러 확인</td></tr>
-          <tr><td><b>실행 시 “PC 보호” 경고</b></td><td>SmartScreen → <b>추가 정보 → 실행</b></td></tr>
-          <tr><td><b>검은 창만 떴다 닫히고 아이콘이 없음</b></td><td><code>%LOCALAPPDATA%\Avatar\bootstrap.log</code> 마지막 줄 확인(백신 차단이 흔함) 후 다시 실행</td></tr>
-          <tr><td><b>“Avatar 가 이미 실행 중입니다” 창</b></td><td>중복 실행이 막힌 것 — 트레이(<code>^</code> 안 포함)를 확인</td></tr>
-          <tr><td><b>“아바타 추가…” 가 비활성</b></td><td>이전 설정 마법사가 아직 열려 있음. 브라우저 탭을 닫고 잠시 뒤 재시도(일정 시간 후 자동 정리)</td></tr>
-          <tr><td><b>설정 페이지 탭이 안 열림</b></td><td>기본 브라우저가 지정돼 있는지 확인 — 메뉴를 거듭 누르지 말고 03의 비활성 안내를 먼저 확인</td></tr>
-          <tr><td><b>저장했는데 “아바타” 목록에 없음</b></td><td>메뉴를 닫았다 다시 열어 보고, <code>%APPDATA%\Avatar\avatars.json</code> 에 이름이 있는지 확인</td></tr>
-          <tr><td><b>시트 접근/권한 오류</b></td><td><b>서비스계정 이메일을 시트에 편집자로 공유</b>했는지 확인 (준비물 02)</td></tr>
-          <tr><td><b>키움 API 호출 거부</b></td><td><b>실행 PC 공인 IP를 키움에 등록</b>했는지, IP가 바뀌지 않았는지 확인 (준비물 03)</td></tr>
-          <tr><td><b>텔레그램 알림이 안 옴</b></td><td><b>chat_id</b> 가 정확한지, 봇에게 먼저 메시지를 보냈는지 확인</td></tr>
-          <tr><td><b>계좌 실행이 곧바로 꺼짐</b></td><td>트레이의 예상 밖 종료 알림에 안내된 <code>log</code> 폴더의 로그를 확인</td></tr>
-          <tr><td><b>업데이트가 안 된 것 같음</b></td><td>켜짐·출근 알림의 버전(<b>“Avatar … v…”</b>)을 확인 — 업데이트는 장 시작 전 조용한 시간에 자동으로 하고 결과(✅ 완료·⚠️ 실패)가 텔레그램으로 옵니다. 바로 하려면 ⑦ <b>업데이트 확인</b>. 기록: <code>%LOCALAPPDATA%\Avatar\bootstrap.log</code>·<code>%LOCALAPPDATA%\Avatar\log\tray.log</code></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+<main class="wrap">
+  <div class="choices">
+    <article class="choice">
+      <div class="n">01</div>
+      <p class="kind">브라우저</p>
+      <h2 class="serif">아바타웹</h2>
+      <span class="bar"></span>
+      <p>브라우저로 쓰는 버전입니다. 아바타웹 서버에 가입해 아바타(사다리 + 무매)와 TT러너(RSI-TT 장기투자)를 운용합니다.</p>
+      <dl><dt>필요한 것</dt><dd>관리자가 알려 준 접속 주소, 가입 뒤 관리자의 허락, 증권사 앱키</dd></dl>
+      <a class="btn solid" href="web/">아바타웹 가이드 →</a>
+    </article>
+    <article class="choice">
+      <div class="n">02</div>
+      <p class="kind">PC 프로그램</p>
+      <h2 class="serif">아바타</h2>
+      <span class="bar"></span>
+      <p>PC 에 설치하는 트레이 프로그램(<code>Avatar.exe</code>)과 구글 시트로 운용합니다.</p>
+      <dl><dt>필요한 것</dt><dd>설치 파일, 구글 시트 사본과 서비스계정, 증권사 앱키</dd></dl>
+      <a class="btn" href="avatar/">아바타 가이드 →</a>
+    </article>
+  </div>
+  <p class="moved"><span class="tag">RSI-TT</span><span>RSI-VR 가이드는 아바타웹 가이드의 <a href="web/#tt">RSI-TT 장</a>으로 옮겼습니다.</span></p>
 </main>
 
-<footer>
-  <div class="container">
-    <div class="shield">
-      <b>보안 &amp; 데이터</b><br>
-      설정값은 내 PC의 프로필 폴더 <code>%AppData%\Avatar\&lt;계좌&gt;</code> 에만 보관됩니다.
-      여러 사람이 쓰는 PC에서는 계정 잠금·폴더 접근 권한에 유의하세요.
-    </div>
-    <div>
-      아바타 사용자 가이드 · <b>아바타 V3.8</b><br>
-      화면 구성·필드는 버전에 따라 조금씩 다를 수 있습니다.
-    </div>
+<footer class="site">
+  <div class="wrap">
+    <a class="brand" href="./"><span class="sq">A</span><b>아바타 가이드</b></a>
+    <span>화면과 글은 프로그램 판에 따라 조금씩 다를 수 있습니다.</span>
   </div>
 </footer>
 
 <script>
   (function () {
-    // theme toggle (standalone) — Artifact viewer also stamps data-theme
-    var root = document.documentElement, tt = document.getElementById("tt");
-    tt && tt.addEventListener("click", function () {
+    var root = document.documentElement, btn = document.getElementById("theme");
+    btn && btn.addEventListener("click", function () {
       var dark = matchMedia("(prefers-color-scheme: dark)").matches;
       var cur = root.getAttribute("data-theme") || (dark ? "dark" : "light");
       root.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
     });
-    // active section highlight
-    var links = Array.prototype.slice.call(document.querySelectorAll(".stepnav a"));
-    var map = {};
-    links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
-    var obs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          links.forEach(function (l) { l.classList.remove("active"); });
-          var a = map[e.target.id]; a && a.classList.add("active");
-        }
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    document.querySelectorAll("main section[id]").forEach(function (s) { obs.observe(s); });
   })();
 </script>
 </body>

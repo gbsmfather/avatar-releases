@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="아바타웹 사용 가이드 — 가입부터 증권사 계좌 등록, 아바타(사다리 + 무매)와 TT러너(RSI-TT) 운용까지 화면 순서대로 안내합니다.">
+<title>아바타웹 사용 가이드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  /* 아바타 가이드 사이트 공통(결정 71 · 12-07 디자인): 굵은 세리프 제목 · 제목 밑 노란 짧은 줄 · 검정 띠 · 노란 강조 하나 · 가는 검정 머리줄. 세 페이지가 같은 값을 쓴다 */
+  :root {
+    color-scheme: light dark;
+    --ground: #f4f4f2;
+    --paper: #ffffff;
+    --surface-2: #f1f1ef;
+    --ink: #1d1d1f;
+    --ink-soft: #4b4b50;
+    --muted: #8a8a90;
+    --line: #e4e4e6;
+    --line-strong: #cfcfd4;
+    --rule: #1d1d1f;
+    --band: #232326;
+    --band-ink: #f3f3f4;
+    --band-soft: #b9b9bf;
+    --band-line: #3e3e43;
+    --yellow: #f5b71e;
+    --yellow-deep: #b97f00;
+    --yellow-soft: #fff4d4;
+    --link: #1d1d1f;
+    --serif: "Noto Serif KR", "Batang", "AppleMyungjo", serif;
+    --sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", system-ui, sans-serif;
+    --mono: "Cascadia Code", "SFMono-Regular", Consolas, ui-monospace, monospace;
+    --shadow: 0 14px 30px rgb(0 0 0 / 10%);
+  }
+  :root[data-theme="light"] { color-scheme: light; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #141416; --paper: #1c1c1f; --surface-2: #232327; --ink: #ededef; --ink-soft: #c3c3c8; --muted: #8e8e95;
+      --line: #2e2e33; --line-strong: #44444a; --rule: #ededef; --band: #0d0d0f; --band-line: #2e2e33;
+      --yellow-deep: #f5b71e; --yellow-soft: #2a2310; --link: #f5c44a; --shadow: 0 14px 30px rgb(0 0 0 / 40%);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ground: #141416; --paper: #1c1c1f; --surface-2: #232327; --ink: #ededef; --ink-soft: #c3c3c8; --muted: #8e8e95;
+    --line: #2e2e33; --line-strong: #44444a; --rule: #ededef; --band: #0d0d0f; --band-line: #2e2e33;
+    --yellow-deep: #f5b71e; --yellow-soft: #2a2310; --link: #f5c44a; --shadow: 0 14px 30px rgb(0 0 0 / 40%);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 76px; }
+  body {
+    margin: 0; background: var(--ground); color: var(--ink); font-family: var(--sans);
+    font-size: 16.5px; line-height: 1.8; -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  a { color: var(--link); }
+  h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
+  p { margin: 12px 0 0; }
+  .serif { font-family: var(--serif); font-weight: 900; letter-spacing: -.02em; }
+  .bar { display: block; width: 44px; height: 5px; background: var(--yellow); margin: 14px 0 18px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  .kicker { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .22em; color: var(--yellow); text-transform: uppercase; }
+
+  /* 위 메뉴 */
+  .topbar { position: sticky; top: 0; z-index: 30; background: var(--paper); border-bottom: 2px solid var(--rule); }
+  .topbar .wrap { display: flex; align-items: center; gap: 28px; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+  .brand .sq { width: 26px; height: 26px; background: var(--yellow); display: grid; place-items: center; font-family: var(--serif); font-weight: 900; color: #1d1d1f; }
+  .brand b { font-family: var(--serif); font-weight: 900; font-size: 18px; letter-spacing: -.01em; }
+  .nav { display: flex; gap: 22px; font-size: 14px; font-weight: 600; }
+  .nav a { text-decoration: none; color: var(--ink-soft); padding: 18px 0 16px; border-bottom: 3px solid transparent; }
+  .nav a:hover { color: var(--ink); }
+  .nav a.on { color: var(--ink); border-bottom-color: var(--yellow); }
+  .topbar .right { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+  .theme { width: 34px; height: 34px; border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink); cursor: pointer; font-size: 15px; }
+
+  /* 검정 띠 · 단추 · 모서리 틀 */
+  .band { position: relative; background: var(--band); color: var(--band-ink); overflow: hidden; }
+  .band .y { color: var(--yellow); }
+  .band .lede { color: var(--band-soft); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; font-weight: 800; font-size: 14.5px; text-decoration: none; border: 2px solid var(--yellow); color: var(--band-ink); }
+  .btn.solid { background: var(--yellow); color: #1d1d1f; }
+  .btn.line:hover { background: rgb(245 183 30 / 12%); }
+  .corner { position: absolute; width: 64px; height: 64px; border: 4px solid var(--yellow); pointer-events: none; }
+  .corner.tl { left: 24px; top: 24px; border-right: 0; border-bottom: 0; }
+  .corner.br { right: 24px; bottom: 24px; border-left: 0; border-top: 0; }
+
+  /* 글 조각 */
+  code { font-family: var(--mono); font-size: .88em; background: var(--surface-2); color: var(--ink); padding: 2px 6px; word-break: break-all; }
+  .ui { display: inline-block; padding: 0 7px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font-weight: 700; font-size: .92em; line-height: 1.55; white-space: nowrap; }
+  .msg { font-family: var(--mono); font-size: .9em; color: var(--ink); background: var(--surface-2); padding: 1px 6px; }
+  .mk { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #e11d48; color: #fff; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; vertical-align: 1px; }
+
+  /* 알림 상자: 기본 노랑 · info 흰 바탕 검정 줄 · danger 검정 상자 */
+  .note { margin: 20px 0 0; padding: 14px 18px; border-left: 6px solid var(--yellow); background: var(--yellow-soft); color: var(--ink-soft); font-size: 15px; line-height: 1.7; }
+  .note b { font-family: var(--serif); font-weight: 900; color: var(--ink); }
+  .note.info { background: var(--paper); border: 1px solid var(--line); border-left: 6px solid var(--ink); }
+  .note.danger { background: var(--band); color: var(--band-soft); border-left-color: var(--yellow); }
+  .note.danger b { color: var(--yellow); }
+
+  /* 표 */
+  .tablewrap { margin: 18px 0 0; overflow-x: auto; background: var(--paper); border: 1px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; background: var(--paper); }
+  thead th { text-align: left; font-size: 11.5px; font-weight: 800; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; padding: 11px 14px; border-bottom: 3px solid var(--yellow); white-space: nowrap; background: var(--paper); }
+  tbody td { padding: 13px 14px; border-bottom: 1px solid var(--line); color: var(--ink-soft); vertical-align: top; line-height: 1.65; }
+  tbody tr:last-child td { border-bottom: none; }
+  td b { color: var(--ink); }
+
+  /* 그림: 노란 블록을 뒤에 깐다 */
+  .figure { position: relative; margin: 26px 0 0 10px; }
+  .figure::before { content: ""; position: absolute; left: -10px; top: -10px; width: min(160px, 40%); height: min(110px, 45%); background: var(--yellow); }
+  .figure .frame { position: relative; overflow-x: auto; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .figure img { display: block; min-width: 640px; width: 100%; height: auto; }
+  .figure figcaption { position: relative; padding: 10px 2px 0; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+  .figure figcaption b { color: var(--ink); }
+
+  /* 꼬리 */
+  footer.site { background: var(--band); color: var(--band-soft); margin-top: 56px; }
+  footer.site .wrap { display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; align-items: flex-start; padding-top: 30px; padding-bottom: 38px; font-size: 14px; line-height: 1.7; }
+  footer.site .brand { color: var(--band-ink); }
+  footer.site b { color: var(--band-ink); }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+  @media (max-width: 900px) { .nav { display: none; } }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 16px; }
+    .corner { display: none; }
+    .figure { margin-left: 6px; }
+    .figure::before { left: -6px; top: -6px; }
+  }
+
+
+  /* 아바타웹 가이드 */
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; align-items: center; padding-top: 52px; padding-bottom: 68px; }
+  .hero .back { display: inline-block; margin: 0 0 20px; font-size: 14px; font-weight: 600; color: var(--band-soft); text-decoration: none; }
+  .hero .back:hover { color: var(--band-ink); }
+  .hero h1 { font-size: clamp(38px, 5.4vw, 62px); line-height: 1.08; margin-top: 14px; }
+  .hero .lede { font-size: 17.5px; max-width: 42ch; margin: 0; }
+  .hero .visual { position: relative; }
+  .hero .visual::before { content: ""; position: absolute; right: -18px; bottom: -18px; width: 62%; height: 70%; background: var(--yellow); }
+  .hero .visual img { position: relative; display: block; width: 100%; height: auto; border: 1px solid #000; box-shadow: 0 20px 40px rgb(0 0 0 / 40%); }
+
+  .layout { max-width: 1180px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 52px; }
+  .toc { position: sticky; top: 62px; align-self: start; max-height: calc(100vh - 62px); overflow-y: auto; scrollbar-width: thin; padding: 32px 6px 28px 0; font-size: 14px; line-height: 1.5; counter-reset: toc; }
+  .toc .toc-part { margin: 22px 0 8px; font-family: var(--serif); font-weight: 900; font-size: 15px; color: var(--ink); padding-bottom: 6px; border-bottom: 2px solid var(--rule); }
+  .toc .toc-part:first-child { margin-top: 0; }
+  .toc a { counter-increment: toc; display: grid; grid-template-columns: 26px 1fr; padding: 6px 0 6px 10px; margin-left: -13px; border-left: 3px solid transparent; color: var(--ink-soft); text-decoration: none; }
+  .toc a::before { content: counter(toc, decimal-leading-zero); font-family: var(--mono); font-size: 11.5px; color: var(--muted); padding-top: 2px; }
+  .toc a:hover { color: var(--ink); }
+  .toc a.active { color: var(--ink); font-weight: 700; border-left-color: var(--yellow); }
+  main { min-width: 0; padding: 32px 0 20px; }
+
+  .part + .part { margin-top: 64px; }
+  .part-head { position: relative; background: var(--band); color: var(--band-ink); padding: 40px 36px 40px; overflow: hidden; }
+  .part-head::after { content: ""; position: absolute; right: 18px; bottom: 18px; width: 48px; height: 48px; border: 4px solid var(--yellow); border-left: 0; border-top: 0; }
+  .part-kicker { display: block; font-family: var(--mono); font-size: 12.5px; font-weight: 700; letter-spacing: .16em; color: var(--yellow); margin-bottom: 10px; }
+  .part-head h2 { font-family: var(--serif); font-weight: 900; font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -.02em; line-height: 1.18; }
+  .part-head h2::after { content: ""; display: block; width: 44px; height: 5px; background: var(--yellow); margin-top: 16px; }
+  .part-head p { color: var(--band-soft); max-width: 62ch; }
+  .part-head .ui { color: #1d1d1f; background: var(--yellow); border-color: var(--yellow); }
+
+  .chap { padding: 44px 0 8px; }
+  .chap + .chap { border-top: 1px solid var(--line); margin-top: 24px; }
+  .chap h3 { font-family: var(--serif); font-weight: 900; font-size: clamp(24px, 2.8vw, 30px); letter-spacing: -.02em; line-height: 1.25; }
+  .chap h3::after { content: ""; display: block; width: 44px; height: 5px; background: var(--yellow); margin: 14px 0 6px; }
+  .chap h4 { margin: 34px 0 0; font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+  .chap h4::before { content: ""; flex: none; width: 10px; height: 10px; background: var(--yellow); }
+  .chap > p, .chap li { color: var(--ink-soft); }
+  .chap ul, .chap ol { padding-left: 22px; }
+  .chap li + li { margin-top: 4px; }
+
+  /* 흐름 — 노란 원 숫자와 잇는 줄 */
+  .flow { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; counter-reset: f; }
+  .flow li { counter-increment: f; position: relative; padding-top: 50px; font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); }
+  .flow li::before { content: counter(f); position: absolute; top: 0; left: 0; width: 40px; height: 40px; border-radius: 50%; background: var(--yellow); color: #1d1d1f; display: grid; place-items: center; font-family: var(--serif); font-weight: 900; font-size: 17px; }
+  .flow li::after { content: ""; position: absolute; top: 20px; left: 48px; right: -8px; height: 2px; background: var(--line-strong); }
+  .flow li:last-child::after { display: none; }
+  .flow li b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 2px; }
+
+  /* 번호 단계 — 노란 네모 숫자 */
+  .steps { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; counter-reset: s; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 44px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 30px; height: 30px; display: grid; place-items: center; background: var(--yellow); color: #1d1d1f; font-family: var(--serif); font-weight: 900; font-size: 14px; }
+  .steps > li b { color: var(--ink); }
+
+  td.n { width: 52px; text-align: center; }
+  .figure.narrow { width: fit-content; max-width: calc(100% - 10px); }
+  .figure.narrow img { min-width: 0; width: auto; max-width: 100%; }
+
+  /* 화면 밖 창의 모형(설치 창 · 관리자 승인 창 · 정지 확인 창) */
+  .mock { margin: 18px 0 0; max-width: 520px; border: 1px solid var(--line-strong); background: var(--paper); box-shadow: var(--shadow); font-size: 14.5px; }
+  .mock .mock-title { padding: 9px 14px; background: var(--band); color: var(--band-ink); font-weight: 700; }
+  .mock .mock-body { padding: 14px 16px; color: var(--ink-soft); }
+  .mock .mock-actions { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--line); }
+  .mock .mock-btn { padding: 4px 14px; border: 1px solid var(--ink); font-weight: 700; }
+  .mock .mock-btn.primary { background: var(--yellow); border-color: var(--yellow); color: #1d1d1f; }
+
+  /* 바탕 화면 바로가기 모형 */
+  .shortcuts { display: flex; gap: 24px; width: fit-content; max-width: 100%; margin: 16px 0 0; padding: 18px 24px; background: var(--band); }
+  .shortcut { display: grid; justify-items: center; gap: 6px; color: var(--band-ink); font-size: 13px; }
+  .shortcut-icon { width: 44px; height: 44px; display: grid; place-items: center; background: var(--yellow); color: #1d1d1f; font-family: var(--serif); font-weight: 900; font-size: 20px; }
+  .shortcut-icon.off { background: #64748b; color: #fff; }
+
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 40px; padding-top: 40px; padding-bottom: 56px; }
+    .layout { display: block; padding: 0 16px; }
+    .toc { position: static; max-height: none; padding: 22px 0 8px; border-bottom: 1px solid var(--line); columns: 2 160px; column-gap: 20px; }
+    .toc .toc-part { break-after: avoid; }
+    .toc a { break-inside: avoid; }
+    .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .flow li:nth-child(3n)::after { display: none; }
+  }
+  @media (max-width: 560px) {
+    .hero .visual::before { right: -8px; bottom: -8px; }
+    .part-head { padding: 30px 20px 34px; }
+    .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .flow li::after { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="sq">A</span><b>아바타 가이드</b></a>
+    <nav class="nav" aria-label="가이드">
+      <a class="on" href="./">아바타웹</a><a href="../avatar/">아바타(PC)</a><a href="#tt">RSI-TT</a><a href="#appendix">부록</a>
+    </nav>
+    <div class="right"><button class="theme" id="theme" aria-label="라이트/다크 전환" title="테마 전환">◐</button></div>
+  </div>
+</header>
+
+<section class="band hero">
+  <span class="corner tl"></span>
+  <div class="wrap">
+    <div>
+      <a class="back" href="../">← 아바타 가이드 첫 화면</a>
+      <p class="kicker">아바타웹 사용 가이드</p>
+      <h1 class="serif">브라우저로<br>운용하는 <span class="y">아바타</span></h1>
+      <span class="bar"></span>
+      <p class="lede">아바타(사다리 + 무매)와 TT러너(RSI-TT 장기투자)를 브라우저로 운용합니다. 가입부터 계좌 등록, 시작과 정지까지 화면 순서대로 안내합니다.</p>
+      <div class="cta"><a class="btn solid" href="#intro">시작하기 →</a><a class="btn line" href="#tt">RSI-TT 장</a></div>
+    </div>
+    <div class="visual"><img src="assets/dashboard.png" alt="아바타웹 대시보드" width="1280" height="800"></div>
+  </div>
+</section>
+
+<div class="layout">
+  <nav class="toc" aria-label="차례">
+    <p class="toc-part">시작하기</p>
+    <a href="#intro">용어와 흐름</a>
+    <a href="#prep">시작 전 준비물</a>
+    <a href="#join">접속과 가입</a>
+    <a href="#account">증권사 계좌 등록</a>
+    <p class="toc-part">아바타</p>
+    <a href="#avatar">아바타 화면 둘러보기</a>
+    <a href="#avatar-settings">종목 설정</a>
+    <a href="#avatar-add">아바타 추가</a>
+    <a href="#avatar-run">아바타 실행</a>
+    <a href="#avatar-stop">아바타 정지</a>
+    <p class="toc-part">RSI-TT</p>
+    <a href="#tt">TT러너</a>
+    <a href="#tt-what">RSI-TT 는 무엇을 하나요</a>
+    <a href="#tt-settings">TT러너 설정</a>
+    <a href="#tt-fund">적립 · 환전 · 정기 인출</a>
+    <a href="#tt-create">TT러너 만들기</a>
+    <a href="#tt-run">TT러너 실행</a>
+    <a href="#tt-stop">TT러너 정지</a>
+    <a href="#tt-move">파이썬 VR 러너에서 옮기기</a>
+    <p class="toc-part">부록</p>
+    <a href="#appendix">부록</a>
+    <a href="#faq">이런 게 뜨면</a>
+    <a href="#alerts">텔레그램 알림 글</a>
+    <a href="#security">보안</a>
+    <a href="#admin">관리자용</a>
+  </nav>
+
+  <main>
+    <section class="part" id="start">
+      <header class="part-head">
+        <span class="part-kicker">시작하기</span>
+        <h2>시작하기</h2>
+        <p>아바타웹은 한 PC 에서 도는 서버에 여러 사람이 가입해 씁니다. 관리자가 서버를 설치하고 접속 주소를 알려 주면, 가입한 사람은 브라우저로 자기 증권사 계좌를 등록하고 아바타 · TT러너를 운용합니다. 화면 오른쪽 위 사용자 메뉴의 <span class="ui">사용 가이드</span>로 언제든 이 페이지를 열 수 있습니다.</p>
+      </header>
+
+      <section class="chap" id="intro">
+        <h3>용어와 흐름</h3>
+        <div class="tablewrap"><table>
+          <thead><tr><th>용어</th><th>뜻</th></tr></thead>
+          <tbody>
+            <tr><td><b>아바타웹</b></td><td>브라우저로 쓰는 아바타입니다. 서버 하나에 여러 사람이 가입하고, 사람마다 자기 계좌와 아바타 · TT러너를 봅니다.</td></tr>
+            <tr><td><b>아바타</b></td><td>티어 사다리와 무매로 단기 분할 매매를 합니다. 계좌 하나에 아바타 하나를 둡니다.</td></tr>
+            <tr><td><b>TT러너</b></td><td>RSI-TT 장기투자를 합니다. RSI 로 매수 · 매도 가격을 정해 종가 주문(LOC)을 내고, 정해 둔 주기마다 원화를 달러로 바꿔 적립합니다.</td></tr>
+            <tr><td><b>관리자</b></td><td>서버를 설치한 사람입니다. 가입을 허락하고, 업데이트와 원격 접속을 관리합니다.</td></tr>
+            <tr><td><b>구성원</b></td><td>관리자가 허락한 사람입니다. 자기 계좌 · 아바타 · TT러너만 보고 다룹니다.</td></tr>
+          </tbody>
+        </table></div>
+        <ol class="flow">
+          <li><b>준비물</b>증권사 앱키, 텔레그램 봇</li>
+          <li><b>가입</b>관리자가 알려 준 주소에서</li>
+          <li><b>허락</b>관리자가 허락하면 로그인</li>
+          <li><b>계좌 등록</b>설정 › 증권사 계좌</li>
+          <li><b>만들기</b>아바타 · TT러너</li>
+          <li><b>시작</b>대시보드에서 <span class="ui">시작</span></li>
+        </ol>
+        <div class="note danger"><b>실계좌로 주문합니다.</b> 모의투자가 없습니다. 아바타 · TT러너를 시작하면 등록한 계좌로 실제 주문이 나갑니다.</div>
+      </section>
+
+      <section class="chap" id="prep">
+        <h3>시작 전 준비물</h3>
+        <p>모두 외부 서비스에서 받는 값이라 시간이 걸립니다. 가입 전에 준비해 두면 계좌 등록과 아바타 추가가 한 번에 끝납니다.</p>
+        <div class="tablewrap"><table>
+          <thead><tr><th>준비물</th><th>받는 곳</th><th>넣는 곳</th></tr></thead>
+          <tbody>
+            <tr><td><b>접속 주소</b></td><td>관리자에게 받습니다.</td><td>브라우저 주소창</td></tr>
+            <tr><td><b>키움 앱키 · 시크릿</b></td><td>키움 오픈API 포털에서 발급합니다. 앱키에 <b>서버 PC 의 공인 IP</b> 를 등록해야 합니다 — IP 는 관리자에게 받습니다.</td><td>증권사 계좌 등록 창</td></tr>
+            <tr><td><b>메리츠 앱키 · 시크릿 · MAC</b></td><td>메리츠 Open API 에서 발급합니다. MAC 은 계좌 등록 창의 <span class="ui">자동 입력</span>이 서버 PC 의 값을 채웁니다.</td><td>증권사 계좌 등록 창</td></tr>
+            <tr><td><b>텔레그램 봇 토큰 · chat_id</b></td><td>텔레그램 @BotFather 에서 봇을 만들고, 그 봇과 대화한 방의 chat_id 를 확인합니다.</td><td>아바타 · TT러너 추가 창</td></tr>
+          </tbody>
+        </table></div>
+        <h4>키움 앱키 발급</h4>
+        <ol class="steps">
+          <li><b>키움 오픈API 포털</b>(openapi.kiwoom.com)에 키움 계좌로 로그인하고 API 사용을 신청합니다.</li>
+          <li>운용할 <b>실전 계좌를 등록</b>합니다. 계좌를 먼저 등록해야 키를 발급할 수 있습니다.</li>
+          <li><b>앱키와 시크릿키</b>를 발급받아 안전한 곳에 저장합니다. 내려받기는 한 번만 됩니다.</li>
+          <li><b>IP 를 등록</b>합니다. 관리자가 알려 준 서버 PC 의 공인 IP 를 넣습니다. 등록하지 않은 IP 의 호출은 거부됩니다.</li>
+        </ol>
+        <h4>텔레그램 봇과 chat_id</h4>
+        <ol class="steps">
+          <li>텔레그램에서 <b>@BotFather</b> 에게 <code>/newbot</code> 을 보내고 봇 이름을 정합니다. 받은 <b>봇 토큰</b>을 복사합니다.</li>
+          <li>만든 봇에게 아무 메시지나 한 번 보냅니다.</li>
+          <li>브라우저에서 <code>https://api.telegram.org/bot&lt;봇 토큰&gt;/getUpdates</code> 를 열면 <code>"chat":{"id": 숫자}</code> 의 숫자가 <b>chat_id</b> 입니다.</li>
+        </ol>
+        <div class="note info"><b>아바타와 TT러너는 봇을 따로 씁니다.</b> 한 봇은 한 곳에만 둘 수 있어, 아바타 둘과 TT러너 하나를 쓰면 봇도 셋이 필요합니다.</div>
+        <div class="note info"><b>구글 시트 · 서비스계정은 필요 없습니다.</b> 아바타웹은 장부를 서버에 둡니다. 시트로 운용하던 장부를 옮길 때만 그 시트의 링크 공유를 잠깐 켭니다(<a href="#avatar-add">아바타 추가</a>의 기존 데이터 불러오기).</div>
+      </section>
+
+      <section class="chap" id="join">
+        <h3>접속과 가입</h3>
+        <p>관리자가 알려 준 주소를 브라우저로 열면 로그인 화면이 나옵니다. 처음이면 가입부터 합니다.</p>
+        <figure class="figure narrow"><div class="frame"><img src="assets/signin.png" alt="로그인 화면" width="400" height="289" loading="lazy"></div>
+          <figcaption>로그인 화면</figcaption></figure>
+        <div class="tablewrap"><table>
+          <thead><tr><th class="n">번호</th><th>칸</th><th>설명</th></tr></thead>
+          <tbody>
+            <tr><td class="n"><span class="mk">1</span></td><td><b>아이디</b></td><td>가입할 때 정한 아이디</td></tr>
+            <tr><td class="n"><span class="mk">2</span></td><td><b>비밀번호</b></td><td>가입할 때 정한 비밀번호</td></tr>
+            <tr><td class="n"><span class="mk">3</span></td><td><span class="ui">회원가입</span></td><td>가입 화면으로 갑니다</td></tr>
+            <tr><td class="n"><span class="mk">4</span></td><td><span class="ui">로그인</span></td><td>들어갑니다</td></tr>
+          </tbody>
+        </table></div>
+
+        <h4>가입</h4>
+        <figure class="figure narrow"><div class="frame"><img src="assets/signup.png" alt="회원가입 화면" width="420" height="495" loading="lazy"></div>
+          <figcaption>회원가입 화면</figcaption></figure>
+        <div class="tablewrap"><table>
+          <thead><tr><th class="n">번호</th><th>칸</th><th>설명</th></tr></thead>
+          <tbody>
+            <tr><td class="n"><span class="mk">1</span></td><td><b>아이디</b></td><td>영문 소문자 · 숫자 · <code>. _ -</code> 로 3~32자. 영문 소문자나 숫자로 시작합니다.</td></tr>
+            <tr><td class="n"><span class="mk">2</span></td><td><b>표시 이름(선택)</b></td><td>위 띠와 활동 기록에 보이는 이름입니다. 비우면 아이디가 보입니다.</td></tr>
+            <tr><td class="n"><span class="mk">3</span></td><td><b>비밀번호</b></td><td>8자 이상</td></tr>
+            <tr><td class="n"><span class="mk">4</span></td><td><b>한 번 더</b></td><td>같은 비밀번호</td></tr>
+            <tr><td class="n"><span class="mk">5</span></td><td><span class="ui">가입</span></td><td>가입을 보냅니다. 관리자가 허락할 때까지 기다립니다.</td></tr>
+          </tbody>
+        </table></div>
+        <figure class="figure narrow"><div class="frame"><img src="assets/signup-pending.png" alt="가입한 뒤의 안내" width="420" height="278" loading="lazy"></div>
+          <figcaption>가입하면 이 안내가 뜹니다. 관리자가 허락한 뒤 로그인합니다.</figcaption></figure>
+        <div class="note"><b>비밀번호는 앱키를 잠그는 열쇠입니다.</b> 등록한 증권사 앱키는 내 비밀번호로 잠가 서버에 둡니다. 비밀번호를 잊으면 관리자도 풀 수 없어 앱키를 다시 넣어야 합니다.</div>
+
+        <h4>사용자 메뉴</h4>
+        <p>로그인하면 오른쪽 위에 내 이름이 보입니다. 누르면 메뉴가 펼쳐집니다.</p>
+        <figure class="figure"><div class="frame"><img src="assets/user-menu.png" alt="사용자 메뉴" width="1280" height="800" loading="lazy"></div>
+          <figcaption><span class="mk">1</span> 사용 가이드를 누르면 이 페이지가 새 탭으로 열립니다.</figcaption></figure>
+        <ul>
+          <li><span class="ui">이름 바꾸기</span> — 표시 이름을 바꿉니다. 로그인 아이디는 바뀌지 않습니다.</li>
+          <li><span class="ui">비밀번호 바꾸기</span> — 바꾸면 서버가 앱키를 새 비밀번호로 다시 잠급니다.</li>
+          <li><span class="ui">열쇠 잠김 — 비밀번호 넣기</span> — 서버가 다시 켜진 뒤 내 앱키가 잠겨 있을 때만 보입니다. 비밀번호를 넣으면 풀리고, 기다리던 아바타 · TT러너가 시작합니다.</li>
+          <li><span class="ui">로그아웃</span></li>
+        </ul>
+
+        <h4>이런 게 뜨면</h4>
+        <div class="tablewrap"><table>
+          <thead><tr><th>안내</th><th>뜻과 할 일</th></tr></thead>
+          <tbody>
+            <tr><td><span class="msg">가입했습니다 — 관리자가 허락하면 로그인할 수 있습니다</span></td><td>정상입니다. 관리자에게 허락을 부탁합니다.</td></tr>
+            <tr><td><span class="msg">관리자가 허락하면 로그인할 수 있습니다</span></td><td>아직 허락 전입니다.</td></tr>
+            <tr><td><span class="msg">아이디나 비밀번호가 틀렸습니다 — 남은 횟수 4번</span></td><td>다시 넣습니다. 5번 틀리면 잠깐 잠깁니다.</td></tr>
+            <tr><td><span class="msg">비밀번호를 5번 틀려 잠겼습니다 — 14:35에 다시 하세요 — 14:35까지</span></td><td>그 시각 뒤에 다시 로그인합니다.</td></tr>
+            <tr><td><span class="msg">정지된 계정입니다</span></td><td>관리자가 계정을 정지했습니다. 관리자에게 문의합니다.</td></tr>
+            <tr><td><span class="msg">세션이 끝났습니다 — 다시 로그인하세요</span></td><td>오래 쓰지 않았거나 다른 곳에서 로그아웃했습니다. 다시 로그인합니다.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="chap" id="account">
+        <h3>증권사 계좌 등록</h3>
+        <p>앱키는 계좌마다 한 번만 넣어 두고, 아바타 · TT러너를 만들 때 그 계좌를 고릅니다. 위 띠의 <span class="ui">설정</span>을 누르고 아래의 <b>증권사 계좌</b> 칸으로 갑니다.</p>
+        <figure class="figure"><div class="frame"><img src="assets/account-list.png" alt="설정의 증권사 계좌 칸" width="1248" height="546" loading="lazy"></div>
+          <figcaption>등록한 계좌마다 증권사 · 계좌 끝 4자리 · 앱키 끝 4자리 · 쓰는 곳 · 마지막 연결 확인이 보입니다.</figcaption></figure>
+        <div class="tablewrap"><table>
+          <thead><tr><th class="n">번호</th><th>단추</th><th>설명</th></tr></thead>
+          <tbody>
+            <tr><td class="n"><span class="mk">1</span></td><td><span class="ui">계좌 등록…</span></td><td>새 계좌를 등록합니다.</td></tr>
+            <tr><td class="n"><span class="mk">2</span></td><td><span class="ui">연결 확인</span></td><td>저장한 앱키로 증권사에 붙어 보유와 주문가능액을 읽어 봅니다. 주문은 내지 않습니다.</td></tr>
+            <tr><td class="n"><span class="mk">3</span></td><td><span class="ui">키 바꾸기…</span></td><td>앱키를 다시 발급했을 때 새 키를 넣습니다. 그 계좌를 쓰는 아바타가 멈춰 있을 때만 됩니다.</td></tr>
+            <tr><td class="n"><span class="mk">4</span></td><td><span class="ui">이름 바꾸기</span></td><td>계좌의 표시 이름을 바꿉니다.</td></tr>
+          </tbody>
+        </table></div>
+
+        <h4>계좌 등록 창</h4>
+        <figure class="figure narrow"><div class="frame"><img src="assets/account-add.png" alt="증권사 계좌 등록 창" width="672" height="424" loading="lazy"></div>
+          <figcaption>네 단계(계좌 → 확인 → 이름 → 등록)로 진행합니다.</figcaption></figure>
+        <div class="tablewrap"><table>
+          <thead><tr><th class="n">번호</th><th>칸</th><th>설명</th></tr></thead>
+          <tbody>
+            <tr><td class="n"><span class="mk">1</span></td><td><b>증권사</b></td><td>키움 또는 메리츠. 메리츠를 고르면 <b>MAC</b> 칸과 <span class="ui">자동 입력</span>이 나옵니다.</td></tr>
+            <tr><td class="n"><span class="mk">2</span></td><td><b>앱키</b></td><td>발급받은 앱키</td></tr>
+            <tr><td class="n"><span class="mk">3</span></td><td><b>앱 시크릿</b></td><td>발급받은 시크릿키</td></tr>
+            <tr><td class="n"><span class="mk">4</span></td><td><b>계좌 끝 4자리</b></td><td>운용할 계좌번호의 끝 4자리</td></tr>
+            <tr><td class="n"><span class="mk">5</span></td><td><span class="ui">다음</span></td><td>증권사에 붙어 확인합니다. 보유 종목과 주문가능액이 보이면 맞게 넣은 것입니다. 이어서 이름을 정하고 등록합니다.</td></tr>
+          </tbody>
+        </table></div>
+        <figure class="figure"><div class="frame"><img src="assets/account-check.png" alt="연결 확인 결과" width="1248" height="597" loading="lazy"></div>
+          <figcaption><span class="ui">연결 확인</span>을 누르면 그 계좌 아래에 결과가 한 줄로 뜹니다.</figcaption></figure>
+        <div class="note info"><b>한 계좌는 한 곳만 씁니다.</b> 아바타 하나 또는 TT러너 하나가 계좌 하나를 씁니다. 아바타와 TT러너를 함께 쓰려면 계좌가 둘 필요합니다.</div>
+
+        <h4>이런 게 뜨면</h4>
+        <div class="tablewrap"><table>
+          <thead><tr><th>안내</th><th>뜻과 할 일</th></tr></thead>
+          <tbody>
+            <tr><td><span class="msg">비밀번호로 열쇠를 먼저 푸세요</span></td><td>서버가 다시 켜져 내 앱키가 잠겨 있습니다. 사용자 메뉴의 <span class="ui">열쇠 잠김 — 비밀번호 넣기</span>로 풉니다.</td></tr>
+            <tr><td>다음 단계에서 증권사 오류</td><td>앱키 · 시크릿 · 계좌 끝자리를 다시 봅니다. 키움은 앱키에 서버 PC 의 IP 를 등록했는지, 메리츠는 MAC 이 맞는지 확인합니다.</td></tr>
+            <tr><td><span class="msg">쓰는 아바타가 있어 지울 수 없습니다</span></td><td>그 계좌를 쓰는 아바타 · TT러너가 있습니다. 먼저 그쪽의 계좌를 바꾸거나 등록을 해제합니다.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+    </section>
+
+    <section class="part" id="avatar">
+      <header class="part-head">
+        <span class="part-kicker">아바타</span>
+        <h2>아바타 — 사다리 + 무매</h2>
+        <p>로그인하면 대시보드가 나옵니다. 위 묶음이 아바타, 아래 묶음이 TT러너입니다.</p>
+      </header>
+      <figure class="figure"><div class="frame"><img src="assets/dashboard.png" alt="대시보드" width="1280" height="800" loading="lazy"></div>
+        <figcaption>카드마다 상태 · 계좌 · 종목, 아바타투입금 · 실손익액, 종목별 보유 티어, 마지막 체결이 보입니다.</figcaption></figure>
+      <div class="tablewrap"><table>
+        <thead><tr><th class="n">번호</th><th>단추</th><th>설명</th></tr></thead>
+        <tbody>
+          <tr><td class="n"><span class="mk">1</span></td><td><span class="ui">아바타 추가</span></td><td>새 아바타를 만듭니다(<a href="#avatar-add">아바타 추가</a>).</td></tr>
+          <tr><td class="n"><span class="mk">2</span></td><td><span class="ui">시작</span></td><td>아바타를 시작합니다. 돌고 있으면 이 자리에 <span class="ui">중지</span>가 나옵니다.</td></tr>
+          <tr><td class="n"><span class="mk">3</span></td><td><span class="ui">열기</span></td><td>아바타 화면(요약 · 이력)으로 들어갑니다.</td></tr>
+        </tbody>
+      </table></div>
+
+      <section class="chap" id="avatar-settings">
+        <h3>종목 설정</h3>
+        <p>아바타의 값은 아바타 화면의 <b>노란 칸</b>에 넣습니다. 노란 칸을 고치면 아래에 저장 띠가 뜨고, 저장해야 반영됩니다. 돌고 있을 때 고쳐도 다음 순간부터 새 값으로 주문을 맞춥니다.</p>
+        <h4>종목 추가</h4>
+        <p>요약의 <b>아바타 종목</b> 칸에서 <span class="ui">종목 추가</span>를 누릅니다. 종목 추가 · 쉬기 · 삭제는 아바타가 멈춰 있을 때만 됩니다.</p>
+        <figure class="figure narrow"><div class="frame"><img src="assets/slot-add.png" alt="종목 추가 창" width="512" height="480" loading="lazy"></div>
+          <figcaption>종목 추가 창</figcaption></figure>
+        <div class="tablewrap"><table>
+          <thead><tr><th class="n">번호</th><th>칸</th><th>설명</th></tr></thead>
+          <tbody>
+            <tr><td class="n"><span class="mk">1</span></td><td><b>티커</b></td><td>미국 종목 코드(예: SOXL, TQQQ)</td></tr>
+            <tr><td class="n"><span class="mk">2</span></td><td><b>티어 수</b></td><td>사다리를 몇 칸으로 나눌지. 7~70, 기본 40</td></tr>
+            <tr><td class="n"><span class="mk">3</span></td><td><b>첫매수가</b></td><td>1티어 매수가. 티커를 넣으면 어제 종가 + 5% 로 채웁니다.</td></tr>
+            <tr><td class="n"><span class="mk">4</span></td><td><b>Limit</b></td><td>한 번에 걸어 두는 티어 수. 기본 3</td></tr>
+            <tr><td class="n"><span class="mk">5</span></td><td><b>기간프리미엄</b></td><td>1티어를 오래 들고 있을수록 매수가를 올리는 비율(연 %). 기본 14</td></tr>
+            <tr><td class="n"><span class="mk">6</span></td><td><b>무매</b></td><td>이 종목의 무매를 켭니다.</td></tr>
+            <tr><td class="n"><span class="mk">7</span></td><td><b>장기보유</b></td><td>쌓인 수익만큼의 주식을 팔지 않고 남깁니다.</td></tr>
+            <tr><td class="n"><span class="mk">8</span></td><td><span class="ui">추가</span></td><td>종목을 더합니다. 배정비율은 요약의 종목 표에서 정합니다(첫 종목 100%, 그다음 0%).</td></tr>
+          </tbody>
+        </table></div>
+
+        <h4>원금과 공통 설정</h4>
+        <div class="tablewrap"><table>
+          <thead><tr><th>칸</th><th>뜻</th></tr></thead>
+          <tbody>
+            <tr><td><b>투입원금</b></td><td>이 아바타에 넣은 돈(달러). 입금 · 출금하면 이 칸을 직접 고칩니다 — 아바타는 계좌의 입출금을 스스로 적지 않습니다.</td></tr>
+            <tr><td><b>보관금</b></td><td>계좌에 있지만 아바타가 투자하지 않는 달러</td></tr>
+            <tr><td><b>아바타 투입비율 · 재투자비율</b></td><td>투입원금 가운데 굴릴 비율과, 실현 수익을 다시 넣을 비율. 손실이면 손실은 100% 반영합니다.</td></tr>
+            <tr><td><b>배정비율</b></td><td>종목마다 아바타투입금을 나눠 쓰는 비율(요약의 종목 표)</td></tr>
+            <tr><td><b>매수계수 · 매도계수 · 매도가중치</b></td><td>사다리 간격과 매도 목표를 정하는 공통 값. 처음에는 그대로 둡니다.</td></tr>
+            <tr><td><b>성과 기준일 · 주간장</b></td><td>수익 그래프를 그리기 시작하는 날, 주간장(미국 낮 시간 거래)에도 사다리 주문을 낼지</td></tr>
+          </tbody>
+        </table></div>
+
+        <h4>이력 탭 — 종목마다</h4>
+        <figure class="figure"><div class="frame"><img src="assets/avatar-history.png" alt="아바타 이력 탭" width="1280" height="800" loading="lazy"></div>
+          <figcaption>종목마다 사다리 · 무매 설정, 티어 사다리, 체결 이력을 봅니다.</figcaption></figure>
+        <div class="tablewrap"><table>
+          <thead><tr><th class="n">번호</th><th>칸</th><th>설명</th></tr></thead>
+          <tbody>
+            <tr><td class="n"><span class="mk">1</span></td><td><b>종목 고르기</b></td><td>볼 종목을 고릅니다.</td></tr>
+            <tr><td class="n"><span class="mk">2</span></td><td><b>무매 켬 · 끔</b></td><td>눌러서 켜고 끕니다(저장 띠로 저장).</td></tr>
+            <tr><td class="n"><span class="mk">3</span></td><td><span class="ui">쉬기</span></td><td>그 종목을 매매와 배분에서 뺍니다. 장부는 남고, <span class="ui">깨우기</span>로 되돌립니다.</td></tr>
+            <tr><td class="n"><span class="mk">4</span></td><td><span class="ui">삭제</span></td><td>그 종목과 이력을 지웁니다. 지우기 전에 장부 사본을 백업 폴더에 둡니다.</td></tr>
+          </tbody>
+        </table></div>
+        <p>체결 이력에서 <span class="ui">체결 추가</span> · <span class="ui">수정</span> · <span class="ui">삭제</span>로 장부를 고칠 수 있습니다. 계좌의 실제 체결과 다를 때만 고칩니다.</p>
+      </section>
+
+      <section class="chap" id="avatar-add">
+        <h3>아바타 추가</h3>
+        <p>대시보드의 <span class="ui">아바타 추가</span>를 누릅니다. 다섯 단계로 빈 아바타를 만듭니다.</p>
+        <figure class="figure narrow"><div class="frame"><img src="assets/avatar-add.png" alt="새 아바타 만들기 창" width="672" height="276" loading="lazy"></div>
+          <figcaption><span class="mk">1</span> 쓸 계좌 고르기 · <span class="mk">2</span> 다음</figcaption></figure>
+        <ol class="steps">
+          <li><b>계좌</b> — 등록한 계좌 가운데 아직 아무도 쓰지 않는 계좌만 보입니다. 없으면 <a href="#account">증권사 계좌 등록</a>부터 합니다.</li>
+          <li><b>확인</b> — 그 계좌에 붙어 보유와 주문가능액을 보입니다.</li>
+          <li><b>아바타 이름 · 텔레그램</b> — 이름과 봇 토큰 · chat_id 를 넣습니다. <span class="ui">시험 메시지 보내기</span>로 텔레그램에 오는지 확인합니다.</li>
+          <li><b>백업</b> — 장부 백업 폴더입니다. 비우면 아바타 폴더 안 backups 에 둡니다.</li>
+          <li><b>만들기</b> — 종목이 빈 아바타가 생깁니다. 이어서 <a href="#avatar-settings">종목</a>과 투입원금을 넣거나, 시트에서 쓰던 장부를 불러옵니다.</li>
+        </ol>
+
+        <h4>기존 데이터 불러오기</h4>
+        <p>PC 버전 아바타(구글 시트)나 다른 아바타웹에서 쓰던 장부를 옮길 때 씁니다. 아바타 화면의 <span class="ui">아바타 관리</span> 메뉴에서 <span class="ui">기존 데이터 불러오기</span>를 누릅니다.</p>
+        <figure class="figure narrow"><div class="frame"><img src="assets/load-data.png" alt="데이터 불러오기 창" width="672" height="446" loading="lazy"></div>
+          <figcaption>출처 → 미리 보기 → 불러오기 순서로 진행합니다.</figcaption></figure>
+        <div class="tablewrap"><table>
+          <thead><tr><th class="n">번호</th><th>칸</th><th>설명</th></tr></thead>
+          <tbody>
+            <tr><td class="n"><span class="mk">1</span></td><td><b>출처</b></td><td><b>구글 시트 주소</b> · <b>시트 xlsx 파일</b> · <b>아바타 파일</b>(다른 아바타웹의 내보내기 파일) 가운데 고릅니다.</td></tr>
+            <tr><td class="n"><span class="mk">2</span></td><td><b>구글 시트 주소</b></td><td>시트를 '링크가 있는 모든 사용자 — 뷰어' 로 잠깐 공유한 뒤 주소를 넣습니다. 불러온 뒤 공유를 끕니다.</td></tr>
+            <tr><td class="n"><span class="mk">3</span></td><td><span class="ui">미리 보기</span></td><td>불러올 원금 · 종목 · 체결을 먼저 보여 줍니다. 맞으면 불러옵니다.</td></tr>
+          </tbody>
+        </table></div>
+        <div class="note"><b>이미 장부가 있는 아바타에 불러오면 덧붙입니다.</b> 원금과 공통 설정은 불러온 값으로 바뀌고, 같은 종목은 체결 이력을 더합니다(이미 있는 체결은 건너뜁니다). 잘못 들어간 곳은 불러온 뒤 이력 탭에서 고칩니다.</div>
+      </section>
+
+      <section class="chap" id="avatar-run">
+        <h3>아바타 실행</h3>
+        <p>대시보드나 아바타 화면에서 <span class="ui">시작</span>을 누르면 아바타가 돕니다. 장이 열려 있지 않으면 주문 없이 기다리다가 세션이 열리면 출근합니다.</p>
+        <figure class="figure"><div class="frame"><img src="assets/avatar-summary.png" alt="아바타 요약 탭" width="1280" height="800" loading="lazy"></div>
+          <figcaption>요약 탭 — 계좌, 아바타 종목 표, 오늘 체결. 아래로 수익 그래프 · 월별 수익 · 일별 정산 기록 · 지표가 이어집니다.</figcaption></figure>
+        <div class="tablewrap"><table>
+          <thead><tr><th class="n">번호</th><th>단추</th><th>설명</th></tr></thead>
+          <tbody>
+            <tr><td class="n"><span class="mk">1</span></td><td><span class="ui">시작</span></td><td>시작합니다. 돌고 있으면 <span class="ui">중지</span>입니다.</td></tr>
+            <tr><td class="n"><span class="mk">2</span></td><td><span class="ui">아바타 관리</span></td><td>이름 바꾸기, 등록 정보(계좌 · 텔레그램 · 백업 폴더 수정), 기존 데이터 불러오기, 내보내기</td></tr>
+            <tr><td class="n"><span class="mk">3</span></td><td><span class="ui">이력</span></td><td>종목마다의 사다리 · 무매 · 체결 이력(<a href="#avatar-settings">이력 탭</a>)</td></tr>
+            <tr><td class="n"><span class="mk">4</span></td><td><span class="ui">지금 조회</span></td><td>계좌의 잔고 · 주문가능액을 지금 읽어 계좌 칸에 보입니다.</td></tr>
+            <tr><td class="n"><span class="mk">5</span></td><td><span class="ui">종목 추가</span></td><td>종목을 더합니다(멈춰 있을 때).</td></tr>
+          </tbody>
+        </table></div>
+
+        <h4>하루 흐름</h4>
+        <div class="tablewrap"><table>
+          <thead><tr><th>때</th><th>아바타가 하는 일</th></tr></thead>
+          <tbody>
+            <tr><td><b>출근</b></td><td>세션이 열리면 출근합니다. 지난 세션에 놓친 일이 있으면 먼저 마칩니다.</td></tr>
+            <tr><td><b>장중</b></td><td>몇 초마다 계좌의 보유 · 미체결 · 체결을 읽고, 체결을 장부에 적고, 사다리와 무매 주문을 맞춥니다. RSI 는 정규장 동안 10분마다 다시 계산합니다.</td></tr>
+            <tr><td><b>퇴근 준비</b></td><td>마감 10분 전부터 새 주문을 내지 않고 <b>계좌의 미체결 주문을 모두 취소</b>합니다 — 직접 낸 주문도 취소됩니다.</td></tr>
+            <tr><td><b>퇴근</b></td><td>그날을 정산해 일별 정산 기록에 적고 텔레그램으로 알립니다.</td></tr>
+          </tbody>
+        </table></div>
+        <figure class="figure"><div class="frame"><img src="assets/indicators.png" alt="지표 칸" width="1248" height="225" loading="lazy"></div>
+          <figcaption>요약 아래의 지표 — 미국 거래일마다 한 번 계산합니다. 변동성은 사다리 간격 · 매도 목표와 무매 ★%가 함께 씁니다.</figcaption></figure>
+
+        <h4>알아둘 점</h4>
+        <ul>
+          <li><b>직접 주문</b> — 같은 계좌에서 증권사 앱 · HTS 로 직접 주문해도 됩니다. 아바타는 직접 낸 주문을 적지도 대조하지도 않습니다. 다만 퇴근 준비 때 남은 미체결은 취소됩니다.</li>
+          <li><b>서버가 다시 켜질 때</b> — 업데이트 · 재부팅으로 서버가 다시 켜지면, 돌던 아바타는 다시 돌고 멈춘 아바타는 멈춘 채로 둡니다. 내 앱키가 잠겨 있으면 비밀번호를 넣을 때까지 기다립니다.</li>
+          <li><b>입금 · 출금</b> — 계좌에 돈을 넣거나 빼면 요약의 <b>투입원금</b>을 직접 고칩니다.</li>
+          <li><b>텔레그램</b> — 출근 · 체결 · 퇴근 알림을 받습니다. 글 모음은 <a href="#alerts">텔레그램 알림 글</a>에 있습니다.</li>
+          <li><b>활동</b> — 위 띠의 <span class="ui">활동</span>에서 체결 · 조작 · 오류 기록을 봅니다.</li>
+        </ul>
+
+        <h4>이런 게 뜨면</h4>
+        <div class="tablewrap"><table>
+          <thead><tr><th>상태</th><th>뜻과 할 일</th></tr></thead>
+          <tbody>
+            <tr><td>장 밖이라 주문이 없음</td><td>정상입니다. 세션이 열리면 출근합니다.</td></tr>
+            <tr><td>비밀번호 필요</td><td>서버가 다시 켜져 앱키가 잠겨 있습니다. 사용자 메뉴의 <span class="ui">열쇠 잠김 — 비밀번호 넣기</span>로 풀면 시작합니다.</td></tr>
+            <tr><td>확인 필요</td><td>아바타가 스스로 멈췄습니다. 텔레그램 · 활동에서 까닭을 보고 고친 뒤 다시 <span class="ui">시작</span>합니다.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="chap" id="avatar-stop">
+        <h3>아바타 정지</h3>
+        <p>돌고 있는 아바타의 <span class="ui">중지</span>를 누르면 확인 창이 뜹니다.</p>
+        <div class="mock">
+          <div class="mock-title">연습 아바타 중지</div>
+          <div class="mock-body">이 아바타가 낸 미체결 주문만 취소하고 멈춥니다. HTS에서 직접 낸 주문과 다른 프로그램의 주문은 건드리지 않습니다. 다시 시작할 때는 비밀번호가 필요할 수 있습니다.</div>
+          <div class="mock-actions"><span class="mock-btn">취소</span><span class="mock-btn primary">■ 중지</span></div>
+        </div>
+        <ul>
+          <li>멈추면 그 아바타가 낸 미체결 주문을 취소합니다. 장부와 설정은 그대로 남습니다.</li>
+          <li>다시 <span class="ui">시작</span>하면 이어서 돕니다.</li>
+          <li>관리자가 서버를 끄는 것은 정지와 다릅니다. 서버를 끄면 주문을 그대로 두고, 다시 켜질 때 이어서 돕니다.</li>
+        </ul>
+      </section>
+    </section>
+
+    <section class="part" id="tt">
+      <header class="part-head">
+        <span class="part-kicker">RSI-TT</span>
+        <h2>TT러너 — RSI-TT 장기투자</h2>
+        <p>TT러너는 RSI-TT 전략으로 한 종목을 오래 사고팝니다. 날마다 종가 주문을 내고, 체결을 장부에 적고, 정해 둔 주기마다 적립 환전을 합니다. 아바타와 다른 전략이라 계좌와 텔레그램 봇을 따로 씁니다.</p>
+      </header>
+
+      <section class="chap" id="tt-what">
+        <h3>RSI-TT 는 무엇을 하나요</h3>
+        <p>RSI(14)로 사고팝니다. 날마다 장 마감 60분 전에 매수와 매도 종가 주문(LOC)을 하나씩 겁니다.</p>
+        <div class="tablewrap"><table>
+          <thead><tr><th>주문</th><th>지정가</th><th>체결</th></tr></thead>
+          <tbody>
+            <tr><td><b>LOC 매수</b></td><td>종가가 이 값 이하로 끝나면 RSI 가 매수 기준(기본 44) 이하가 되는 가격</td><td>그날 종가가 지정가 이하일 때만</td></tr>
+            <tr><td><b>LOC 매도</b></td><td>종가가 이 값 이상으로 끝나면 RSI 가 매도 기준(기본 72) 이상이 되는 가격</td><td>그날 종가가 지정가 이상일 때만</td></tr>
+          </tbody>
+        </table></div>
+        <p>종가가 그 사이면 아무것도 체결되지 않고 지켜봅니다. 지정가는 전날까지의 종가로 계산해 장중에 바뀌지 않습니다.</p>
+        <h4>얼마나 사고파나</h4>
+        <ul>
+          <li><b>1회 금액</b> = (연초 기준 + 올해 실현손익 × 실현 반영률) ÷ 투자 분할. 기본은 반영률 100%, 분할 40 입니다. 매수와 매도가 같은 금액을 씁니다.</li>
+          <li>매수 수량은 1회 금액을 지정가로 나눈 주수입니다. 투자 가능 현금이 모자라면 있는 만큼만 삽니다.</li>
+          <li>매도 수량도 1회 금액을 지정가로 나눈 주수이고, 보유보다 많이 팔지 않습니다.</li>
+          <li>평가금(시세)은 쓰지 않아 시세가 올라도 금액이 부풀지 않고, 폭락해도 매수 여력이 남습니다.</li>
+          <li>시작하면 현금으로 기다리다가 RSI 가 매수 기준 아래로 내려오는 날 처음 삽니다.</li>
+          <li>매수 지정가는 지금 가격의 1.1배보다 높지 않게, 매도 지정가는 0.9배보다 낮지 않게 맞춥니다. 증권사의 가격 제한에 걸려 주문이 거부되지 않게 하려는 것입니다.</li>
+        </ul>
+        <div class="note info"><b>정기 인출.</b> 매년 5월 마지막 수요일에 전년도 실현손익 × 인출률(기본 22%)을 인출합니다. 그 돈을 위해 연초부터 예비금을 떼어 둡니다(<a href="#tt-fund">적립 · 환전 · 정기 인출</a>).</div>
+      </section>
+
+      <section class="chap" id="tt-settings">
+        <h3>TT러너 설정</h3>
+        <p>설정은 TT러너 요약 탭의 노란 칸에 있습니다. 전략 값은 <b>전략</b> 칸에, 수수료율과 적립은 <b>계좌</b> 칸에 있습니다. 고치고 저장합니다. 처음에는 기본값 그대로 둡니다.</p>
+        <div class="tablewrap"><table>
+          <thead><tr><th>칸</th><th>기본</th><th>뜻</th></tr></thead>
+          <tbody>
+            <tr><td><b>종목</b></td><td>TQQQ</td><td>운용할 종목 하나. 장부가 있으면 잠깁니다(바꾸려면 시트에서 다시 가져오기).</td></tr>
+            <tr><td><b>운용 시작일</b></td><td>시작한 날</td><td>적립 주기를 세는 기준일. 장부가 있으면 잠깁니다.</td></tr>
+            <tr><td><b>매수 RSI 이하 · 매도 RSI 이상</b></td><td>44 · 72</td><td>매수 · 매도 기준</td></tr>
+            <tr><td><b>투자 분할</b></td><td>40</td><td>1회 금액을 나누는 수. 클수록 한 번에 적게 삽니다.</td></tr>
+            <tr><td><b>실현 반영률</b></td><td>100%</td><td>올해 실현손익을 1회 금액에 얼마나 더할지</td></tr>
+            <tr><td><b>인출률</b></td><td>22%</td><td>5월 정기 인출 비율(전년 실현손익 기준)</td></tr>
+            <tr><td><b>적립 · 적립 주기</b></td><td>$200 · 2주</td><td>주기마다 원화를 달러로 바꿔 넣을 금액. 음수면 그만큼 인출합니다.</td></tr>
+            <tr><td><b>수수료율</b></td><td>0.042%</td><td>장부 계산에 쓰는 수수료율</td></tr>
+          </tbody>
+        </table></div>
+        <p>요약의 <b>계좌</b> 칸에는 총 납입 · 연초 기준 · 합산 금액 · 예수금과 투자 가능 · 원화 예수금 · 보유와 평단 · 올해 실현 · 예비금 · 다음 적립이 보입니다. 아래로 합산 금액 그래프, 성과 지표, 일별 표(세션마다의 RSI · 신호 · 매매 · 예수금)가 이어집니다.</p>
+      </section>
+
+      <section class="chap" id="tt-fund">
+        <h3>적립 · 환전 · 정기 인출</h3>
+        <div class="tablewrap"><table>
+          <thead><tr><th>일</th><th>TT러너가 하는 일</th><th>내가 할 일</th></tr></thead>
+          <tbody>
+            <tr><td><b>정기 적립</b></td><td>적립 주기(기본 2주)가 시작된 뒤 첫 거래일, 한국 시각 10:00 에 적립 금액만큼 원화를 달러로 바꾸고 입출금에 <b>적립</b>으로 적습니다. 한 주기에 한 번만 합니다.</td><td>그때까지 원화를 증권 계좌에 넣어 둡니다. 2주치 $200 이면 매주 $100어치 원화를 자동이체해 두면 편합니다.</td></tr>
+            <tr><td><b>인출</b></td><td>적립 금액이 음수면 그만큼 달러를 원화로 바꿉니다.</td><td>원화를 은행으로 옮기는 것은 직접 합니다.</td></tr>
+            <tr><td><b>예비금</b></td><td>1월 1일에 전년 실현손익 × 인출률을 예비금 목표로 잡고, 그만큼은 매수에 쓰지 않습니다. 인출일 이틀 전까지 모자라면 <b>예비금 확보 매도</b>를 안내합니다.</td><td>안내를 받으면 직접 팝니다. TT러너가 저절로 팔지는 않습니다.</td></tr>
+            <tr><td><b>정기 인출</b></td><td>5월 마지막 수요일 10:00 이후 인출액만큼 달러를 원화로 바꿉니다.</td><td>원화를 은행으로 옮깁니다.</td></tr>
+          </tbody>
+        </table></div>
+        <figure class="figure"><div class="frame"><img src="assets/tt-fx.png" alt="장부 탭의 환전 칸" width="1248" height="260" loading="lazy"></div>
+          <figcaption>장부 탭의 환전 칸 — 원화 예수금, 환전 기록, 최근 조치</figcaption></figure>
+        <ul>
+          <li><span class="mk">1</span> <span class="ui">이번 사이클 적립 지금 하기</span> — 10:00 를 기다리지 않고 이번 주기의 적립 환전을 바로 합니다. TT러너가 돌고 있을 때 됩니다.</li>
+          <li><b>결과를 모르는 환전</b> — 증권사가 거절이라고 밝히지 않은 실패는 결과를 모르는 환전으로 남고, 그동안 모든 환전을 멈춥니다. 증권사 앱의 환전 내역을 보고, 환전 칸에서 실제로 바뀐 달러 · 원화를 넣어 닫습니다.</li>
+        </ul>
+      </section>
+
+      <section class="chap" id="tt-create">
+        <h3>TT러너 만들기</h3>
+        <p>대시보드 아래 묶음의 <b>＋ TT러너 추가</b>를 누릅니다. 아바타 추가와 같은 다섯 단계(계좌 → 확인 → 이름 · 텔레그램 → 백업 → 만들기)입니다.</p>
+        <figure class="figure narrow"><div class="frame"><img src="assets/tt-create.png" alt="새 TT러너 만들기 창" width="672" height="276" loading="lazy"></div>
+          <figcaption><span class="mk">1</span> 쓸 계좌 고르기 · <span class="mk">2</span> 다음</figcaption></figure>
+        <p>만든 TT러너는 장부가 비어 있습니다. 둘 가운데 하나로 시작합니다.</p>
+        <ul>
+          <li><b>새로 시작</b> — TT러너를 열고 요약의 빈 칸에서 <span class="ui">새로 시작</span>을 누릅니다. 전략 설정과 지금 계좌의 달러 예수금을 넣습니다. 이미 그 종목을 들고 있으면 <b>지금 보유가 있습니다</b>를 고르고 수량과 평단을 넣습니다.</li>
+          <li><b>기존 데이터 불러오기</b> — RSI-TT 시트(옛 RSI-VR 시트)로 운용하던 장부를 옮깁니다. 카드의 <span class="ui">기존 데이터 불러오기</span>를 누릅니다.</li>
+        </ul>
+        <figure class="figure narrow"><div class="frame"><img src="assets/tt-load.png" alt="TT러너 기존 데이터 불러오기 창" width="672" height="364" loading="lazy"></div>
+          <figcaption>시트 주소나 xlsx 파일을 고르고 미리 본 뒤 불러옵니다. 미리 보기는 시트를 같은 계산으로 다시 계산해 칸마다 견줍니다.</figcaption></figure>
+        <div class="note info"><b>시트 주소로 불러올 때</b>는 시트를 '링크가 있는 모든 사용자 — 뷰어'로 잠깐 공유하고, 불러온 뒤 공유를 끕니다.</div>
+      </section>
+
+      <section class="chap" id="tt-run">
+        <h3>TT러너 실행</h3>
+        <p><span class="ui">시작</span>을 누르면 TT러너가 돕니다.</p>
+        <figure class="figure"><div class="frame"><img src="assets/tt-summary.png" alt="TT러너 요약 탭" width="1280" height="800" loading="lazy"></div>
+          <figcaption>TT러너 요약 탭</figcaption></figure>
+        <div class="tablewrap"><table>
+          <thead><tr><th class="n">번호</th><th>칸</th><th>설명</th></tr></thead>
+          <tbody>
+            <tr><td class="n"><span class="mk">1</span></td><td><span class="ui">시작</span></td><td>시작합니다. 돌고 있으면 <span class="ui">중지</span>입니다.</td></tr>
+            <tr><td class="n"><span class="mk">2</span></td><td><span class="ui">TT러너 관리</span></td><td>등록 정보, 계좌 바꾸기, 시트에서 다시 가져오기, 등록 해제</td></tr>
+            <tr><td class="n"><span class="mk">3</span></td><td><span class="ui">장부</span></td><td>체결 · 입출금 · 환전 기록</td></tr>
+            <tr><td class="n"><span class="mk">4</span></td><td><b>전략</b></td><td><a href="#tt-settings">TT러너 설정</a>의 칸</td></tr>
+          </tbody>
+        </table></div>
+        <h4>오늘의 주문</h4>
+        <figure class="figure"><div class="frame"><img src="assets/tt-orders.png" alt="오늘의 주문 칸" width="812" height="394" loading="lazy"></div>
+          <figcaption>지금 RSI, 오늘 걸 LOC 매수 · 매도의 지정가와 수량, 체결 조건, 1회 금액의 계산이 보입니다.</figcaption></figure>
+        <h4>하루 흐름</h4>
+        <div class="tablewrap"><table>
+          <thead><tr><th>때</th><th>TT러너가 하는 일</th></tr></thead>
+          <tbody>
+            <tr><td><b>프리장(출근)</b></td><td>출근 알림과 오늘 계획을 보냅니다. 장부의 예수금을 계좌의 달러에 맞추고, 차이는 입출금에 <b>정렬</b>로 적습니다.</td></tr>
+            <tr><td><b>정규장</b></td><td>10분마다 지금 가격과 RSI 를 새로 받아 화면에 보입니다.</td></tr>
+            <tr><td><b>마감 60분 전</b></td><td>주문 전 검사를 지나면 LOC 매수 · 매도를 각각 하나씩 냅니다.</td></tr>
+            <tr><td><b>마감 10분 뒤</b></td><td>그날 체결을 장부에 적고 결과와 퇴근을 알립니다.</td></tr>
+          </tbody>
+        </table></div>
+        <h4>장부 탭</h4>
+        <figure class="figure"><div class="frame"><img src="assets/tt-ledger.png" alt="TT러너 장부 탭" width="1280" height="800" loading="lazy"></div>
+          <figcaption>체결(매도는 음수)과 입출금(적립 +, 인출 −, 예수금 맞추기는 '정렬')</figcaption></figure>
+        <ul>
+          <li><span class="mk">1</span> <span class="ui">체결 추가</span> · <span class="mk">2</span> <span class="ui">입출금 추가</span> — 장부가 계좌와 다를 때 고칩니다. TT러너가 돌고 있어도 고칠 수 있고, 고친 기록은 편집 기록에 남아 되돌릴 수 있습니다.</li>
+          <li>예비금 확보 매도처럼 직접 사고판 것은 TT러너가 적지 않습니다. <span class="ui">체결 추가</span>로 직접 적습니다.</li>
+          <li>계좌의 보유가 장부와 달라도 매수는 냅니다. 계좌 보유보다 많은 매도만 내지 않고 알립니다.</li>
+        </ul>
+        <h4>이런 게 뜨면</h4>
+        <div class="tablewrap"><table>
+          <thead><tr><th>상황</th><th>뜻과 할 일</th></tr></thead>
+          <tbody>
+            <tr><td>주문이 하나만 나갔다</td><td>트리거가 없거나 수량이 최소 주수에 못 미치면 그쪽 주문을 내지 않습니다. 오늘의 주문 칸에 까닭이 보입니다.</td></tr>
+            <tr><td>적립 환전 실패</td><td>원화 예수금이 모자랍니다. 원화를 넣은 뒤 장부 탭의 <span class="ui">이번 사이클 적립 지금 하기</span>로 다시 합니다.</td></tr>
+            <tr><td>결과를 모르는 환전</td><td>환전 칸에서 실제 달러 · 원화를 넣어 닫습니다. 닫기 전에는 환전을 하지 않습니다.</td></tr>
+            <tr><td>계좌 보유보다 많은 매도</td><td>주식을 옮기는 중이면 정상입니다. 매도는 계좌 보유가 맞춰진 뒤에 냅니다.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="chap" id="tt-stop">
+        <h3>TT러너 정지</h3>
+        <p><span class="ui">중지</span>를 누르면 이 TT러너가 낸 미체결 주문을 취소하고 멈춥니다. 직접 낸 주문은 건드리지 않습니다. 다시 <span class="ui">시작</span>하면 이어서 돕니다.</p>
+        <p>멈춘 동안에만 할 수 있는 일은 <span class="ui">TT러너 관리</span>에 있습니다.</p>
+        <ul>
+          <li><span class="ui">계좌 바꾸기…</span> — 다른 계좌로 옮깁니다. 장부는 이어 갑니다.</li>
+          <li><span class="ui">시트에서 다시 가져오기…</span> — 장부를 모두 지우고 시트대로 다시 가져옵니다.</li>
+          <li><span class="ui">등록 해제…</span> — 목록에서 뺍니다. 폴더와 장부는 남습니다.</li>
+        </ul>
+        <figure class="figure narrow"><div class="frame"><img src="assets/tt-account.png" alt="TT러너 계좌 바꾸기 창" width="448" height="258" loading="lazy"></div>
+          <figcaption>계좌 바꾸기 — 장부(체결 · 입출금)는 이어 가고, 보유 수량 · 예수금은 새 계좌의 값을 씁니다.</figcaption></figure>
+      </section>
+
+      <section class="chap" id="tt-move">
+        <h3>파이썬 VR 러너에서 옮기기</h3>
+        <p>PC 에 설치한 옛 VR러너(RSIVR.exe)와 RSI-VR 시트로 운용하던 계좌를 TT러너로 옮깁니다.</p>
+        <ol class="steps">
+          <li><b>옛 VR러너를 멈춥니다.</b> 트레이에서 그 계좌를 중지하고 자동 시작을 끕니다. 같은 계좌를 두 러너가 돌리면 주문이 두 번 나갑니다.</li>
+          <li><b>TT러너를 만듭니다.</b> 같은 계좌를 먼저 <a href="#account">증권사 계좌</a>로 등록하고 <a href="#tt-create">TT러너 만들기</a>를 합니다.</li>
+          <li><b>시트를 불러옵니다.</b> <span class="ui">기존 데이터 불러오기</span>에 RSI-VR 시트 주소나 xlsx 파일을 넣고 미리 본 뒤 불러옵니다. 설정 · 체결 · 입출금이 그대로 들어옵니다.</li>
+          <li><b>시작합니다.</b> 옛 VR러너가 불러올 때 시트를 쓰고 있었으면 시작을 막습니다. 옛 러너를 멈췄는지 다시 봅니다.</li>
+        </ol>
+        <div class="note info"><b>불러온 뒤에는 시트를 쓰지 않습니다.</b> 장부는 아바타웹에 있습니다. 텔레그램 명령 대신 화면에서 조작합니다.</div>
+      </section>
+    </section>
+
+    <section class="part" id="appendix">
+      <header class="part-head">
+        <span class="part-kicker">부록</span>
+        <h2>부록</h2>
+        <p>자주 보는 안내, 텔레그램 알림 글, 보안, 관리자가 할 일을 모았습니다.</p>
+      </header>
+
+      <section class="chap" id="faq">
+        <h3>이런 게 뜨면</h3>
+        <div class="tablewrap"><table>
+          <thead><tr><th>안내 · 상황</th><th>뜻과 할 일</th></tr></thead>
+          <tbody>
+            <tr><td><span class="msg">관리자가 허락하면 로그인할 수 있습니다</span></td><td>가입은 됐고 허락을 기다립니다. 관리자에게 알립니다.</td></tr>
+            <tr><td><span class="msg">다시 켜졌습니다 — 다시 로그인하세요</span></td><td>업데이트로 서버가 바뀌어 다시 켜졌습니다. 로그인하면 됩니다. 돌던 아바타 · TT러너는 이어서 돕니다.</td></tr>
+            <tr><td><span class="msg">비밀번호로 열쇠를 먼저 푸세요</span></td><td>서버가 다시 켜져 내 앱키가 잠겨 있습니다. 사용자 메뉴의 <span class="ui">열쇠 잠김 — 비밀번호 넣기</span>로 풉니다.</td></tr>
+            <tr><td><span class="msg">설정에서 증권사 계좌를 먼저 등록하세요</span></td><td>아바타 · TT러너 추가 창에서 고를 계좌가 없습니다. 쓰지 않는 계좌를 먼저 등록합니다(한 계좌는 한 곳만).</td></tr>
+            <tr><td>계좌 연결 확인 실패</td><td>키움은 앱키에 서버 PC 의 공인 IP 가 등록됐는지, 메리츠는 MAC 이 맞는지 봅니다. 앱키를 다시 발급했으면 <span class="ui">키 바꾸기…</span>로 새 키를 넣습니다.</td></tr>
+            <tr><td>장 밖이라 주문이 없음</td><td>정상입니다. 세션이 열리면 출근해 주문합니다.</td></tr>
+            <tr><td>확인 필요</td><td>아바타 · TT러너가 스스로 멈췄습니다. 텔레그램과 <span class="ui">활동</span>에서 까닭을 보고 고친 뒤 다시 시작합니다.</td></tr>
+            <tr><td>직접 낸 주문이 마감 전에 취소됨</td><td>아바타는 마감 10분 전부터 계좌의 미체결 주문을 모두 취소합니다. 직접 낼 주문은 그 앞에 끝나게 냅니다.</td></tr>
+            <tr><td>TT러너의 결과를 모르는 환전</td><td>증권사 앱의 환전 내역을 보고, 장부 탭의 환전 칸에서 실제 달러 · 원화를 넣어 닫습니다.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="chap" id="alerts">
+        <h3>텔레그램 알림 글</h3>
+        <p>모든 글은 앞에 <code>[아바타 이름]</code> 이 붙어 어느 아바타 · TT러너의 글인지 알 수 있습니다. 괄호 안은 그때의 값입니다. <b>⚠️ · ⛔ · ❓ · 🚨</b> 로 시작하는 글은 확인이 필요한 일이고, 글에 할 일이 함께 적혀 있습니다.</p>
+        <h4>아바타</h4>
+        <div class="tablewrap"><table>
+          <thead><tr><th>언제</th><th>글</th></tr></thead>
+          <tbody>
+            <tr><td>시작</td><td><span class="msg">🔌 아바타 시작합니다 — 종목 (종목들)</span></td></tr>
+            <tr><td>출근</td><td><span class="msg">🚶 본장에 출근합니다 ((날짜))</span> · 주간장이면 <span class="msg">🚶 주간장에 출근합니다 ((날짜))</span></td></tr>
+            <tr><td>체결</td><td><span class="msg">✅ 체결 SOXL 매수 3티어 지정가 10주 @35.5 — #(주문번호)</span></td></tr>
+            <tr><td>정산</td><td><span class="msg">📊 (날짜) 정산 — 실손익액 $(금액) (예수금 $(금액), 매입금액 $(금액))</span></td></tr>
+            <tr><td>퇴근</td><td><span class="msg">🏠 세션을 마치고 퇴근합니다. ((날짜))</span> · 주간장은 <span class="msg">🏠 주간장 마감이라 퇴근합니다. ((날짜))</span></td></tr>
+            <tr><td>꺼진 동안 마감이 지남</td><td><span class="msg">🏠 멈춰 있는 동안 본장 마감이 지나 퇴근합니다. ((날짜))</span></td></tr>
+            <tr><td>중지</td><td><span class="msg">🏠 아바타 중지합니다 — 자기 미체결 (N)건 취소 · (날짜) 끝남을 확인하고 정산했습니다</span></td></tr>
+            <tr><td>주문 거부</td><td><span class="msg">⛔ (종목) 주문 (번호) 이(가) 증권사에서 거부됐습니다 — (사유)</span></td></tr>
+            <tr><td>퇴근 준비 취소 실패</td><td><span class="msg">⚠️ 퇴근 준비에서 미체결 (N)건을 취소하지 못했습니다 — HTS 에서 확인하세요</span></td></tr>
+            <tr><td>증권사 응답 없음</td><td><span class="msg">📡 증권사 응답 없음((n)회째) — (초)초 뒤 다시 합니다: (사유)</span></td></tr>
+            <tr><td>장부 확인이 필요</td><td><span class="msg">❓ (종목) 주문 #(번호)((날짜)) 의 체결을 마지막 확인에서도 기록하지 못했습니다 — HTS 에서 확인하세요</span></td></tr>
+            <tr><td>서버와 끊김</td><td><span class="msg">서버와 연결이 끊겨 아바타를 멈춥니다(데드맨) — 자기 미체결을 취소합니다. 콘솔을 다시 열고 시작하세요</span></td></tr>
+          </tbody>
+        </table></div>
+        <h4>TT러너</h4>
+        <div class="tablewrap"><table>
+          <thead><tr><th>언제</th><th>글</th></tr></thead>
+          <tbody>
+            <tr><td>출근</td><td><span class="msg">🚶 본장에 출근합니다 ((날짜))</span>, 이어서 <span class="msg">📊 출근 리포트</span>(장부 예수금 · 계좌 달러 · 원화 · 보유)</td></tr>
+            <tr><td>오늘 계획</td><td><span class="msg">📋 오늘 계획(예정) (TQQQ) — RSI (값) · 🟢 매수 (N)주 @ $(가격) 이하 · 🔴 매도 (N)주 @ $(가격) 이상</span></td></tr>
+            <tr><td>예수금 맞춤</td><td><span class="msg">🔧 예수금 맞춤: 장부 $(금액) ↔ 계좌 $(금액) — 차액 (금액)을 (날짜) '정렬' 입출금으로 적었습니다</span></td></tr>
+            <tr><td>주문 접수</td><td><span class="msg">✅ LOC 접수: 매수 (N)건 · 매도 (M)건</span></td></tr>
+            <tr><td>접수할 주문이 없음</td><td><span class="msg">ℹ️ 오늘 접수한 주문이 없습니다 — 매수: (까닭) · 매도: (까닭)</span></td></tr>
+            <tr><td>주문 전 검사에 걸림</td><td><span class="msg">⚠️ 주문 전 검사에 걸려 오늘 접수를 생략합니다: (문제)</span></td></tr>
+            <tr><td>결과(마감 10분 뒤)</td><td><span class="msg">📊 결과 ((M/D) · 종가 $(값)) — 🟢 매수 … → ✅ (n)주 체결 @ $(가격)</span></td></tr>
+            <tr><td>퇴근</td><td><span class="msg">🏠 세션을 마치고 퇴근합니다. ((날짜))</span></td></tr>
+            <tr><td>꺼진 채 접수 시각이 지남</td><td><span class="msg">⚠️ (M/D) 접수 누락 — 마감 전 접수 시각에 TT러너가 꺼져 있어 주문을 넣지 못했습니다</span></td></tr>
+            <tr><td>적립 환전</td><td><span class="msg">💱 적립 환전했습니다 — ₩(금액) → $(금액) (환율 (값))</span></td></tr>
+            <tr><td>원화 부족</td><td><span class="msg">⚠️ 원화가 모자라 적립 환전을 하지 않았습니다 — 필요 ₩(금액) · 있음 ₩(금액)</span></td></tr>
+            <tr><td>환전 결과를 모름</td><td><span class="msg">🚨 적립 환전의 결과를 모릅니다 — … HTS 환전 내역을 보고 콘솔에서 '됐음' 또는 '안 됐음'을 고르세요. 그때까지 환전을 멈춥니다</span></td></tr>
+            <tr><td>예비금 확보 안내</td><td><span class="msg">🏦 예비금 확보 안내 — (날짜)까지 (N)주 매도 — 부족액 $(금액)</span></td></tr>
+            <tr><td>정기 인출</td><td><span class="msg">💸 정기인출 $(금액) 달러→원 환전했습니다(₩(금액)) — 원화를 은행으로 옮기는 것은 직접 하세요</span></td></tr>
+          </tbody>
+        </table></div>
+        <h4>서버</h4>
+        <div class="tablewrap"><table>
+          <thead><tr><th>언제</th><th>글</th></tr></thead>
+          <tbody>
+            <tr><td>서버가 다시 켜짐(비밀번호 필요)</td><td><span class="msg">🔒 서버가 다시 시작합니다. 아바타는 콘솔에 로그인하거나 비밀번호를 넣으면 시작합니다</span></td></tr>
+            <tr><td>서버가 다시 켜짐(바로 시작)</td><td><span class="msg">▶ 서버가 다시 시작합니다. (PC 자동 로그인)</span></td></tr>
+            <tr><td>확인 필요</td><td><span class="msg">⚠️ 확인 필요 — (까닭)</span></td></tr>
+            <tr><td>중지 요청</td><td><span class="msg">■ 중지 요청 — (누가)</span></td></tr>
+            <tr><td>앱키 바꿈</td><td><span class="msg">🔑 앱키를 바꿨습니다 — (누가)</span></td></tr>
+            <tr><td>장부 편집</td><td><span class="msg">✏️ 원장 편집 — (종목) 체결 추가: (M/D) 매수 (n)티어 (N)주 @(가격) — (누가)</span></td></tr>
+            <tr><td>업데이트</td><td><span class="msg">⬆️ 아바타웹을 v(새 버전) 로 업데이트했습니다</span> · 실패하면 <span class="msg">↩️ … 업데이트에 실패해 v(이전) 으로 되돌렸습니다</span></td></tr>
+            <tr><td>아바타 추가의 시험 메시지</td><td><span class="msg">✅ 텔레그램 연결 확인 — 아바타 웹</span></td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="chap" id="security">
+        <h3>보안</h3>
+        <ul>
+          <li><b>앱키는 내 비밀번호로 잠급니다.</b> 서버에는 잠근 키만 있어, 관리자도 내 앱키를 볼 수 없습니다. 그래서 비밀번호를 잊으면 앱키를 다시 넣어야 합니다.</li>
+          <li><b>비밀번호는 다른 곳과 다르게 정합니다.</b> 여러 사람이 쓰는 PC 에서는 쓰고 나서 로그아웃합니다.</li>
+          <li><b>접속 주소는 관리자에게만 받고 퍼뜨리지 않습니다.</b> 로그인 화면이 열려 있는 주소입니다.</li>
+          <li><b>텔레그램 봇 토큰은 남에게 주지 않습니다.</b> 아바타 · TT러너는 등록한 chat_id 로만 글을 보냅니다.</li>
+          <li><b>내보내기 파일에는 장부가 들어 있습니다.</b> 앱키 · 토큰은 들어가지 않지만 거래 기록이 있으니 함부로 보내지 않습니다.</li>
+          <li><b>실계좌입니다.</b> 시작한 아바타 · TT러너는 실제 주문을 냅니다. 처음에는 적은 금액으로 시작해 동작을 확인합니다.</li>
+        </ul>
+      </section>
+
+      <section class="chap" id="admin">
+        <h3>관리자용</h3>
+        <p>아바타웹을 설치한 PC 의 관리자가 하는 일입니다. 구성원은 읽지 않아도 됩니다.</p>
+
+        <h4>설치</h4>
+        <ol class="steps">
+          <li><b>설치 파일</b>을 받아 실행합니다. 매매를 돌릴 윈도우 관리자 계정으로 합니다.</li>
+          <li><b>관리자 승인 창</b>에서 <b>예</b>를 누릅니다. 게시자를 알 수 없다고 나오는 것은 서명이 없어서입니다.</li>
+          <li>설치가 끝나면 바탕 화면에 바로가기 둘이 생깁니다. <b>Avatar 열기</b>는 서버를 띄우고 브라우저로 화면을 열고, <b>Avatar 끄기</b>는 서버를 끕니다.</li>
+          <li>PC 가 켜지면 서버가 저절로 뜨고, 5분마다 서버가 살아 있는지 보아 죽었으면 다시 띄웁니다.</li>
+        </ol>
+        <div class="mock">
+          <div class="mock-title">사용자 계정 컨트롤</div>
+          <div class="mock-body">이 앱이 디바이스를 변경할 수 있도록 허용하시겠어요?<br><b>아바타웹 설치</b> · 게시자: 알 수 없음</div>
+          <div class="mock-actions"><span class="mock-btn primary">예</span><span class="mock-btn">아니요</span></div>
+        </div>
+        <div class="shortcuts" aria-label="바탕 화면 바로가기 모형">
+          <div class="shortcut"><span class="shortcut-icon">A</span><span>Avatar 열기</span></div>
+          <div class="shortcut"><span class="shortcut-icon off">A</span><span>Avatar 끄기</span></div>
+        </div>
+
+        <h4>첫 가입과 사용자 관리</h4>
+        <ul>
+          <li>첫 가입은 서버 PC 의 <b>Avatar 열기</b>로 연 화면에서만 됩니다. 그 사람이 관리자가 됩니다. 이 PC 의 Avatar 열기는 비밀번호를 묻지 않고 관리자로 들어갑니다.</li>
+          <li>그다음 가입은 승인 대기가 됩니다. 사용자 메뉴의 <span class="ui">사용자 관리</span>에서 허락하거나 거절합니다.</li>
+        </ul>
+        <figure class="figure"><div class="frame"><img src="assets/admin-users.png" alt="사용자 관리 화면" width="1280" height="800" loading="lazy"></div>
+          <figcaption><span class="mk">1</span> 허락 · <span class="mk">2</span> 거절. 허락한 사람은 아래 사용자 목록에서 정지 · 삭제할 수 있습니다.</figcaption></figure>
+
+        <h4>모니터링</h4>
+        <p>사용자 메뉴의 <span class="ui">모니터링</span>은 서버의 모든 아바타 · TT러너를 사람별로 보입니다. 보기만 하고, 금액과 장부는 보이지 않습니다.</p>
+        <figure class="figure"><div class="frame"><img src="assets/admin-monitor.png" alt="모니터링 화면" width="1280" height="800" loading="lazy"></div>
+          <figcaption>사람마다 아바타 · TT러너의 상태와 보유 티어, 마지막 동작</figcaption></figure>
+
+        <h4>업데이트와 끄기</h4>
+        <ul>
+          <li><b>업데이트</b>는 매일 03:20~03:50 ET(한국 시각으로 겨울 17:20~17:50, 여름 16:20~16:50)에 저절로 합니다. 기다릴 수 없으면 <span class="ui">설정</span>의 <span class="ui">지금 업데이트</span>를 누릅니다. 업데이트하면 서버가 다시 켜지고 돌던 것은 이어서 돕니다.</li>
+          <li><b>아바타의 중지</b>는 그 아바타 하나를 멈추고 그 아바타가 낸 미체결 주문을 취소합니다.</li>
+          <li><b>Avatar 끄기</b>는 서버 전체를 끕니다. 돌던 아바타 · TT러너는 주문을 그대로 두고, Avatar 열기나 재부팅으로 켜면 이어서 돕니다.</li>
+          <li>매매를 완전히 멈추려면 아바타 · TT러너를 모두 중지한 뒤 Avatar 끄기를 합니다.</li>
+          <li>서버 PC 에서 로그아웃하지 않고 잠금(Windows 키 + L)을 씁니다. 로그아웃하면 서버가 잠깐 꺼집니다.</li>
+        </ul>
+
+        <h4>원격 접속</h4>
+        <p>밖에서 접속하려면 서버 PC 에 원격 설정 파일을 두고 터널(예: Cloudflare Tunnel)로 원격 리스너를 공개 주소에 잇습니다. 설정을 바꾸면 서버를 껐다 켜야 합니다. 설정 화면의 <b>원격 접속</b> 칸이 지금 상태를 보입니다.</p>
+        <figure class="figure"><div class="frame"><img src="assets/admin-server.png" alt="설정의 원격 접속 칸" width="1248" height="205" loading="lazy"></div>
+          <figcaption>원격 설정이 없으면 꺼짐으로 보입니다.</figcaption></figure>
+
+        <h4>다른 PC 로 옮기기</h4>
+        <ol class="steps">
+          <li>옮길 아바타를 중지하고 <span class="ui">아바타 관리</span>의 <span class="ui">내보내기</span>로 장부 파일을 받습니다.</li>
+          <li>새 PC 에 아바타웹을 설치하고, 계좌를 등록하고, 빈 아바타를 만듭니다.</li>
+          <li><span class="ui">기존 데이터 불러오기</span>에서 <b>아바타 파일</b>을 골라 불러온 뒤 시작합니다.</li>
+        </ol>
+        <figure class="figure narrow"><div class="frame"><img src="assets/admin-export.png" alt="내보내기 창" width="448" height="188" loading="lazy"></div>
+          <figcaption>옮긴 뒤에는 옛 PC 에서 그 아바타를 시작하지 않습니다. 두 곳이 같은 계좌에 주문합니다.</figcaption></figure>
+      </section>
+    </section>
+  </main>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="sq">A</span><b>아바타 가이드</b></a>
+    <span>아바타웹 사용 가이드 · 화면과 글은 아바타웹 판에 따라 조금씩 다를 수 있습니다. 그림의 이름 · 계좌 · 금액은 모두 예시입니다.</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.getElementById("theme");
+    btn && btn.addEventListener("click", function () {
+      var dark = matchMedia("(prefers-color-scheme: dark)").matches;
+      var cur = root.getAttribute("data-theme") || (dark ? "dark" : "light");
+      root.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+    });
+    // 지금 읽는 장을 차례에 표시한다
+    var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
+    if (!("IntersectionObserver" in window)) return;
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var a = map[e.target.id];
+        if (!a) return;
+        links.forEach(function (l) { l.classList.remove("active"); });
+        a.classList.add("active");
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    document.querySelectorAll("main [id]").forEach(function (s) { if (map[s.id]) obs.observe(s); });
+  })();
+</script>
+</body>
+</html>
