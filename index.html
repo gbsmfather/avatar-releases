@@ -152,9 +152,26 @@
     .choices { grid-template-columns: 1fr; }
     .choice + .choice { border-left: 0; border-top: 6px solid var(--yellow); }
   }
+  /* 매매법 두 가지(아바타 · RSI-TT) 짧은 설명 */
+  .methods { margin-top: 72px; }
+  .methods > h2 { font-size: clamp(28px, 3.4vw, 36px); }
+  .methods > .bar { margin-bottom: 26px; }
+  .method-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  .method { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--ink); padding: 28px 30px 30px; }
+  .method .kind { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .16em; color: var(--muted); }
+  .method h3 { font-size: 25px; margin-top: 4px; }
+  .method > p { color: var(--ink-soft); margin: 12px 0 0; }
+  .method ul { margin: 14px 0 0; padding-left: 20px; color: var(--ink-soft); font-size: 15.5px; line-height: 1.75; }
+  .method li + li { margin-top: 8px; }
+  .method li b { color: var(--ink); }
+  .method .more { align-self: flex-start; margin-top: 20px; font-weight: 800; font-size: 14.5px; text-decoration: none; color: var(--ink); border-bottom: 3px solid var(--yellow); }
+  @media (max-width: 760px) {
+    .method-grid { grid-template-columns: 1fr; }
+  }
   @media (max-width: 560px) {
     .landing-hero .wrap { padding-top: 52px; padding-bottom: 84px; }
     .choice { padding: 26px 20px 28px; }
+    .method { padding: 24px 20px 26px; }
   }
 </style>
 </head>
@@ -201,6 +218,36 @@
       <a class="btn" href="avatar/">아바타 가이드 →</a>
     </article>
   </div>
+
+  <section class="methods" id="methods">
+    <h2 class="serif">매매법</h2>
+    <span class="bar"></span>
+    <div class="method-grid">
+      <article class="method">
+        <p class="kind">아바타</p>
+        <h3 class="serif">사다리 + 무매</h3>
+        <p>값이 오를지 내릴지 맞히지 않는 단기 분할 매매입니다. 값이 오르내리는 사이에서 조금씩 이익을 냅니다. 아바타웹과 PC 아바타가 같은 방법으로 매매합니다.</p>
+        <ul>
+          <li><b>사다리</b>: 종목에 넣을 돈과 가격을 티어(기본 40칸)로 나눕니다. 값이 내려와 티어의 매수가에 닿으면 그 티어 몫만큼 사고, 다시 올라와 그 티어의 매도가에 닿으면 팝니다.</li>
+          <li>티어 간격은 종목의 변동성에 맞춥니다. 매도 목표를 매수 간격보다 넓게 잡아 한 번 사고팔 때마다 차이가 남습니다.</li>
+          <li>RSI 가 낮을수록 많이, 높을수록 적게 삽니다.</li>
+          <li><b>무매</b>: 같은 종목에서 사다리와 따로 도는 두 번째 규칙입니다(무한매수법 변형). 장 마감 무렵 종가 주문(LOC)으로 사고팔며, 깊이 빠진 구간에서 평단을 낮춥니다. 종목마다 켜고 끕니다.</li>
+        </ul>
+      </article>
+      <article class="method">
+        <p class="kind">TT러너</p>
+        <h3 class="serif">RSI-TT 장기투자</h3>
+        <p>한 종목(기본 TQQQ)을 오래 들고 가며 RSI(14)가 낮을 때 사고 높을 때 팝니다. 아바타웹의 TT러너가 운용하고, 아바타와 계좌를 따로 씁니다.</p>
+        <ul>
+          <li>날마다 장 마감 60분 전에 매수와 매도 종가 주문(LOC)을 하나씩 겁니다. 지정가는 종가가 그 값으로 끝나면 RSI 가 매수 기준(기본 44) 이하, 매도 기준(기본 72) 이상이 되는 가격입니다.</li>
+          <li>종가가 두 지정가 사이에서 끝나면 아무것도 체결되지 않고 기다립니다.</li>
+          <li>한 번에 사고파는 금액은 연초 기준 금액에 올해 실현손익을 더해 투자 분할(기본 40)로 나눈 값입니다.</li>
+          <li>정해 둔 주기마다 원화를 달러로 바꿔 적립하고, 매년 5월에 전년도 실현손익의 일부를 인출합니다.</li>
+        </ul>
+        <a class="more" href="web/#tt-what">RSI-TT 자세히 →</a>
+      </article>
+    </div>
+  </section>
 </main>
 
 <footer class="site">
